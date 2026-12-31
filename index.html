@@ -31,7 +31,6 @@
     50% { transform: scale(1.1) rotate(5deg); }
   }
 
-  /* ===== چوونەژوورەوە ===== */
   #login {
     display: flex; justify-content: center; align-items: center;
     height: 100vh;
@@ -41,11 +40,8 @@
     background: rgba(26, 26, 46, 0.8);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    padding: 50px 40px;
-    border-radius: 24px;
-    width: 400px;
-    text-align: center;
-    border: 1px solid rgba(245,179,1,0.3);
+    padding: 50px 40px; border-radius: 24px; width: 400px;
+    text-align: center; border: 1px solid rgba(245,179,1,0.3);
     box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 100px rgba(245,179,1,0.1);
     animation: loginAppear 0.8s ease-out;
   }
@@ -88,7 +84,6 @@
   }
   #err { color: #ff5555; margin-top: 15px; font-size: 14px; min-height: 20px; }
 
-  /* ===== سیستەم ===== */
   #app { display: none; }
 
   header {
@@ -125,7 +120,6 @@
     background: #d9534f; color: #fff; transform: translateY(-50%) scale(1.05);
   }
 
-  /* ===== تابەکان ===== */
   .tabs {
     display: flex; gap: 12px; padding: 25px 30px; flex-wrap: wrap;
     background: rgba(21, 21, 30, 0.7); backdrop-filter: blur(10px);
@@ -290,12 +284,11 @@
   .summary-card.expense .value { color: #ff5555; }
   .summary-card.balance .value { color: #f5b301; }
 
-  /* ===== بارکردن ===== */
   #loading {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.8); display: none;
+    background: rgba(0,0,0,0.85); display: none;
     justify-content: center; align-items: center; z-index: 9999;
-    font-size: 20px; color: #f5b301;
+    font-size: 22px; color: #f5b301;
   }
   #loading.show { display: flex; }
 
@@ -322,7 +315,7 @@
 
 <div id="loading">⏳ چاوەڕێ بکە...</div>
 
-<!-- ===== چوونەژوورەوە ===== -->
+<!-- چوونەژوورەوە -->
 <div id="login">
   <div class="login-box">
     <div class="icon">🚗</div>
@@ -335,7 +328,7 @@
   </div>
 </div>
 
-<!-- ===== سیستەم ===== -->
+<!-- سیستەم -->
 <div id="app">
   <header>
     <div class="logo">
@@ -532,42 +525,44 @@
 <script>
   // ===== JSONBin =====
   const BIN_ID = "6b36669720bef432c750a495";
-  const API_KEY = "$2a$10$lB/vU.bXMgAJqI655alLMe2ySL/PoDmAzhSU3FaLkwS5frVjdMcv.";
+  const API_KEY = "$2a$10$89KLax6NfYKe7GnDg8FJwO9dO4tjTKCNRKnTGCcGz5dXT.5H3IkiW";
 
   var contracts = [], expenses = [], salaries = [], payments = [];
   var USER = localStorage.getItem('sysUser') || 'admin';
   var PASS = localStorage.getItem('sysPass') || '123456';
-  var isOnline = true;
 
   // ===== بارکردنی داتا =====
   async function loadData() {
-    if (!isOnline) return;
     try {
       const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
         headers: { 'X-Master-Key': API_KEY }
       });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();
       const record = json.record || {};
       contracts = record.contracts || [];
       expenses = record.expenses || [];
       salaries = record.salaries || [];
       payments = record.payments || [];
-      renderAll();
     } catch (e) {
-      console.log('هاوکاری سێرڤەر نییە:', e);
+      console.log('کێشە لە بارکردن:', e);
+      // fallback بۆ localStorage
+      try {
+        contracts = JSON.parse(localStorage.getItem('contracts')) || [];
+        expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+        salaries = JSON.parse(localStorage.getItem('salaries')) || [];
+        payments = JSON.parse(localStorage.getItem('payments')) || [];
+      } catch(err) {}
     }
   }
 
   // ===== پاشەکەوتکردنی داتا =====
   async function save() {
-    if (!isOnline) return;
-    // ١. پاشەکەوت لە localStorage
     localStorage.setItem('contracts', JSON.stringify(contracts));
     localStorage.setItem('expenses', JSON.stringify(expenses));
     localStorage.setItem('salaries', JSON.stringify(salaries));
     localStorage.setItem('payments', JSON.stringify(payments));
-    
-    // ٢. ناردن بۆ JSONBin
+
     try {
       await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
         method: 'PUT',
