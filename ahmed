@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خەرجی ڕۆژانە</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 15px;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    padding: 28px 24px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    color: #2d3436;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  h1 span { color: #764ba2; }
+
+  .field { position: relative; margin-bottom: 14px; }
+  .field input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e6e9ef;
+    border-radius: 14px;
+    font-size: 16px;
+    background: #f8f9fc;
+    transition: all 0.25s ease;
+    outline: none;
+    font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif;
+  }
+  .field input:focus {
+    border-color: #764ba2;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(118,75,162,0.12);
+  }
+  .field input::placeholder { color: #a4a9b8; }
+
+  .add-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.25s ease;
+    box-shadow: 0 8px 20px rgba(118,75,162,0.35);
+    margin-top: 4px;
+    font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif;
+  }
+  .add-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(118,75,162,0.45); }
+  .add-btn:active { transform: scale(0.98); }
+
+  .list {
+    margin-top: 22px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .list::-webkit-scrollbar { width: 6px; }
+  .list::-webkit-scrollbar-thumb { background: #d0d5e0; border-radius: 10px; }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: #f8f9fc;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    transition: background 0.2s ease;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .item:hover { background: #eef1f8; }
+
+  .item-info { display: flex; flex-direction: column; }
+  .item-title { font-size: 16px; color: #2d3436; font-weight: 600; }
+  .item-amount { font-size: 15px; color: #764ba2; font-weight: 700; margin-top: 2px; }
+
+  .del-btn {
+    background: #ffe5e5;
+    color: #e74c3c;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif;
+  }
+  .del-btn:hover { background: #e74c3c; color: #fff; transform: rotate(90deg); }
+
+  .empty {
+    text-align: center;
+    color: #a4a9b8;
+    padding: 25px 0;
+    font-size: 15px;
+  }
+
+  .total {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f0f4ff, #f5eaff);
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #2d3436;
+  }
+  .total b { color: #e74c3c; font-size: 19px; }
+
+  .status {
+    text-align: center;
+    font-size: 12px;
+    color: #a4a9b8;
+    margin-top: 10px;
+    min-height: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>💰 خەرجی <span>ڕۆژانە</span></h1>
+
+  <div class="field">
+    <input type="text" id="desc" placeholder="جۆری خەرج (بۆ نموونە: نان، تاکسی...)" autocomplete="off">
+  </div>
+  <div class="field">
+    <input type="number" id="amount" placeholder="بڕی پارە (دینار)" min="0" autocomplete="off">
+  </div>
+
+  <button class="add-btn" onclick="addExpense()">➕ زیادکردن</button>
+
+  <div class="list" id="list"></div>
+  <div class="total" id="total"></div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const JSONBIN_KEY = '$2a$10$89KLax6NfYKe7GnDg8FJwO9dO4tjTKCNRKnTGCcGz5dXT.5H3IkiW';
+const JSONBIN_BIN = '6b39323b27a63f3294e99aee';
+
+const API = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN}`;
+
+let expenses = [];
+let busy = false;
+
+function setStatus(msg) {
+  document.getElementById('status').textContent = msg;
+}
+
+async function loadExpenses() {
+  setStatus('دەهێنرێت...');
+  try {
+    const res = await fetch(API + '/latest', {
+      headers: { 'X-Master-Key': JSONBIN_KEY }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    const record = json.record;
+    if (Array.isArray(record)) {
+      expenses = record;
+    } else if (record && Array.isArray(record.expenses)) {
+      expenses = record.expenses;
+    } else {
+      expenses = [];
+    }
+    setStatus('✅ هاوکاتکراوە');
+  } catch (e) {
+    expenses = JSON.parse(localStorage.getItem('expenses2') || '[]');
+    setStatus('⚠️ ئۆفلاین — داتای ناوخۆیی');
+  }
+  render();
+}
+
+async function saveExpenses() {
+  localStorage.setItem('expenses2', JSON.stringify(expenses));
+  setStatus('دەنێردرێت...');
+  try {
+    const res = await fetch(API, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': JSONBIN_KEY
+      },
+      body: JSON.stringify({ expenses: expenses })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    setStatus('✅ هاوکاتکراوە');
+  } catch (e) {
+    setStatus('⚠️ ئۆفلاین — تەنها ناوخۆیی');
+  }
+}
+
+function addExpense() {
+  if (busy) return;
+  const desc = document.getElementById('desc').value.trim();
+  const amount = parseFloat(document.getElementById('amount').value);
+
+  if (!desc || !amount || amount <= 0) {
+    alert('تکایە جۆری خەرج و بڕی پارە بنووسە');
+    return;
+  }
+
+  expenses.unshift({ desc, amount });
+  document.getElementById('desc').value = '';
+  document.getElementById('amount').value = '';
+  document.getElementById('desc').focus();
+
+  busy = true;
+  render();
+  saveExpenses().finally(() => { busy = false; });
+}
+
+function deleteExpense(i) {
+  if (busy) return;
+  expenses.splice(i, 1);
+  render();
+  busy = true;
+  saveExpenses().finally(() => { busy = false; });
+}
+
+function render() {
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  if (expenses.length === 0) {
+    list.innerHTML = '<div class="empty">هیچ خەرجییەک نییە ✨</div>';
+    document.getElementById('total').innerHTML = '';
+    return;
+  }
+
+  let total = 0;
+  expenses.forEach((e, i) => {
+    total += e.amount;
+    list.innerHTML += `
+      <div class="item">
+        <div class="item-info">
+          <span class="item-title">${e.desc}</span>
+          <span class="item-amount">${e.amount.toLocaleString()} دینار</span>
+        </div>
+        <button class="del-btn" onclick="deleteExpense(${i})">✕</button>
+      </div>`;
+  });
+
+  document.getElementById('total').innerHTML =
+    'کۆی گشتی: <b>' + total.toLocaleString() + ' دینار</b>';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') addExpense();
+});
+
+loadExpenses();
+</script>
+</body>
+</html>
