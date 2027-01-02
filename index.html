@@ -69,7 +69,7 @@
 
   .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .form-row input, .form-row select { padding: 14px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; transition: 0.3s; }
-  .form-row input:focus { outline: none; border-color: var(--cyan); background: rgba(56,189,248,0.09); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
+  .form-row input:focus, .form-row select:focus { outline: none; border-color: var(--cyan); background: rgba(56,189,248,0.09); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
 
   .btn { padding: 14px 30px; background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.3s; box-shadow: 0 6px 20px rgba(0,198,255,0.28); }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,198,255,0.45); }
@@ -202,6 +202,7 @@
     <div class="tab" onclick="tab('expenses', this)">🛒 مصرف</div>
     <div class="tab" onclick="tab('salaries', this)">💵 موچە</div>
     <div class="tab" onclick="tab('payments', this)">🧮 پێکهێنان</div>
+    <div class="tab" onclick="tab('debts', this)">💳 قەرز</div>
     <div class="tab" onclick="tab('accounts', this)">💰 حسابات</div>
     <div class="tab" onclick="tab('settings', this)">⚙️ ڕێکخستن</div>
   </div>
@@ -222,12 +223,26 @@
           <input id="cName1" placeholder="ناو">
           <input id="cName2" placeholder="ناو">
           <input id="cNote" placeholder="پێکهێنان / تێبینی">
+          <select id="cMonth">
+            <option value="1">مانگی 1</option>
+            <option value="2">مانگی 2</option>
+            <option value="3">مانگی 3</option>
+            <option value="4">مانگی 4</option>
+            <option value="5">مانگی 5</option>
+            <option value="6">مانگی 6</option>
+            <option value="7">مانگی 7</option>
+            <option value="8">مانگی 8</option>
+            <option value="9">مانگی 9</option>
+            <option value="10">مانگی 10</option>
+            <option value="11">مانگی 11</option>
+            <option value="12">مانگی 12</option>
+          </select>
         </div>
         <button class="btn" onclick="addContract()">زیادکردن</button>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>ژمارەی عقد</th><th>بڕی پارە</th><th>ناو</th><th>ناو</th><th>پێکهێنان</th><th>کردارەکان</th></tr></thead>
+          <thead><tr><th>ژمارەی عقد</th><th>بڕی پارە</th><th>ناو</th><th>ناو</th><th>پێکهێنان</th><th>مانگ</th><th>کردارەکان</th></tr></thead>
           <tbody id="cBody"></tbody>
         </table>
       </div>
@@ -242,11 +257,25 @@
         <div class="form-row">
           <input id="eDesc" placeholder="وەسف">
           <input id="eAmount" type="number" placeholder="بڕ ($)">
+          <select id="eMonth">
+            <option value="1">مانگی 1</option>
+            <option value="2">مانگی 2</option>
+            <option value="3">مانگی 3</option>
+            <option value="4">مانگی 4</option>
+            <option value="5">مانگی 5</option>
+            <option value="6">مانگی 6</option>
+            <option value="7">مانگی 7</option>
+            <option value="8">مانگی 8</option>
+            <option value="9">مانگی 9</option>
+            <option value="10">مانگی 10</option>
+            <option value="11">مانگی 11</option>
+            <option value="12">مانگی 12</option>
+          </select>
         </div>
         <button class="btn" onclick="addExpense()">زیادکردن</button>
       </div>
       <div class="table-wrap">
-        <table><thead><tr><th>وەسف</th><th>بڕ</th><th>کردارەکان</th></tr></thead><tbody id="eBody"></tbody></table>
+        <table><thead><tr><th>وەسف</th><th>بڕ</th><th>مانگ</th><th>کردارەکان</th></tr></thead><tbody id="eBody"></tbody></table>
       </div>
       <div class="total-box">کۆی مصرف: <strong id="eTotal">0</strong> $</div>
     </div>
@@ -259,11 +288,25 @@
         <div class="form-row">
           <input id="sName" placeholder="ناوی کارمەند">
           <input id="sAmount" type="number" placeholder="موچە ($)">
+          <select id="sMonth">
+            <option value="1">مانگی 1</option>
+            <option value="2">مانگی 2</option>
+            <option value="3">مانگی 3</option>
+            <option value="4">مانگی 4</option>
+            <option value="5">مانگی 5</option>
+            <option value="6">مانگی 6</option>
+            <option value="7">مانگی 7</option>
+            <option value="8">مانگی 8</option>
+            <option value="9">مانگی 9</option>
+            <option value="10">مانگی 10</option>
+            <option value="11">مانگی 11</option>
+            <option value="12">مانگی 12</option>
+          </select>
         </div>
         <button class="btn" onclick="addSalary()">زیادکردن</button>
       </div>
       <div class="table-wrap">
-        <table><thead><tr><th>ناوی کارمەند</th><th>موچە</th><th>کردارەکان</th></tr></thead><tbody id="sBody"></tbody></table>
+        <table><thead><tr><th>ناوی کارمەند</th><th>موچە</th><th>مانگ</th><th>کردارەکان</th></tr></thead><tbody id="sBody"></tbody></table>
       </div>
       <div class="total-box">کۆی موچە: <strong id="sTotal">0</strong> $</div>
     </div>
@@ -276,13 +319,48 @@
         <div class="form-row">
           <input id="payDesc" placeholder="وەسف">
           <input id="payAmount" type="number" placeholder="بڕی پارە ($)">
+          <select id="pMonth">
+            <option value="1">مانگی 1</option>
+            <option value="2">مانگی 2</option>
+            <option value="3">مانگی 3</option>
+            <option value="4">مانگی 4</option>
+            <option value="5">مانگی 5</option>
+            <option value="6">مانگی 6</option>
+            <option value="7">مانگی 7</option>
+            <option value="8">مانگی 8</option>
+            <option value="9">مانگی 9</option>
+            <option value="10">مانگی 10</option>
+            <option value="11">مانگی 11</option>
+            <option value="12">مانگی 12</option>
+          </select>
         </div>
         <button class="btn" onclick="addPayment()">زیادکردن</button>
       </div>
       <div class="table-wrap">
-        <table><thead><tr><th>وەسف</th><th>بڕ</th><th>کردارەکان</th></tr></thead><tbody id="pBody"></tbody></table>
+        <table><thead><tr><th>وەسف</th><th>بڕ</th><th>مانگ</th><th>کردارەکان</th></tr></thead><tbody id="pBody"></tbody></table>
       </div>
       <div class="total-box">کۆی پێکهێنان: <strong id="pTotal">0</strong> $</div>
+    </div>
+
+    <!-- قەرز -->
+    <div class="section" id="debts">
+      <div class="section-header"><h2>💳 قەرز</h2><span class="count" id="dCount">0</span></div>
+      <div class="form-box">
+        <h3>➕ زیادکردنی قەرز</h3>
+        <div class="form-row">
+          <input id="dName" placeholder="ناوی کەس">
+          <input id="dAmount" placeholder="بڕی پارە">
+          <input id="dNote" placeholder="تێبینی">
+        </div>
+        <button class="btn" onclick="addDebt()">زیادکردن</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ناوی کەس</th><th>بڕی پارە</th><th>تێبینی</th><th>کردارەکان</th></tr></thead>
+          <tbody id="dBody"></tbody>
+        </table>
+      </div>
+      <div class="total-box">کۆی قەرز: <strong id="dTotal">0</strong></div>
     </div>
 
     <!-- حسابات -->
@@ -313,6 +391,24 @@
           <div class="summary-card expense"><div class="label">🧮 پێکهێنان</div><div class="value" style="font-size:20px;"><span id="sumPayment">0</span> $</div></div>
         </div>
       </div>
+
+      <!-- حسابات مانگانە -->
+      <div class="form-box" style="margin-top:25px;">
+        <h3>📅 حسابات مانگانە</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>مانگ</th>
+                <th>داهات</th>
+                <th>خەرجی</th>
+                <th>باڵانس</th>
+              </tr>
+            </thead>
+            <tbody id="monthsBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <!-- ڕێکخستن -->
@@ -334,7 +430,6 @@
         </div>
       </div>
 
-      <!-- بەکارهێنەران -->
       <div class="form-box" style="margin-top:22px;">
         <h3>👥 بەکارهێنەران (تەنها بینەر)</h3>
         <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">ئەم بەکارهێنەرانە تەنها دەتوانن ژمارەی عقدەکان ببینن و هیچ مافی دەستکارییان نییە</p>
@@ -379,14 +474,12 @@
   const BIN_ID = "6b36669720bef432c750a495";
   const API_KEY = "$2a$10$89KLax6NfYKe7GnDg8FJwO9dO4tjTKCNRKnTGCcGz5dXT.5H3IkiW";
 
-  var contracts = [], expenses = [], salaries = [], payments = [];
+  var contracts = [], expenses = [], salaries = [], payments = [], debts = [];
   var currentUser = null;
   var users = [];
 
-  // بەکارهێنەری سەرەتایی (ئەدمین)
   var defaultAdmin = { id: 1, name: 'admin', pass: '123456', role: 'admin' };
 
-  // بارکردنی بەکارهێنەران لە localStorage وەک fallback
   try {
     users = JSON.parse(localStorage.getItem('users')) || [];
   } catch(e) {}
@@ -415,17 +508,15 @@
       expenses = record.expenses || [];
       salaries = record.salaries || [];
       payments = record.payments || [];
+      debts = record.debts || [];
 
-      // بەکارهێنەران لە JSONBin
       if (record.users && record.users.length) {
         users = record.users;
         localStorage.setItem('users', JSON.stringify(users));
       } else {
-        // ئەگەر لە JSONBin نەبوو، admin زیاد بکە
         if (!users.find(x => x.role === 'admin')) {
           users.push(defaultAdmin);
         }
-        // پاشەکەوت لە JSONBin
         await save();
       }
     } catch (e) {
@@ -434,6 +525,7 @@
         expenses = JSON.parse(localStorage.getItem('expenses')) || [];
         salaries = JSON.parse(localStorage.getItem('salaries')) || [];
         payments = JSON.parse(localStorage.getItem('payments')) || [];
+        debts = JSON.parse(localStorage.getItem('debts')) || [];
         users = JSON.parse(localStorage.getItem('users')) || [defaultAdmin];
       } catch(err) {}
     }
@@ -444,12 +536,13 @@
     localStorage.setItem('expenses', JSON.stringify(expenses));
     localStorage.setItem('salaries', JSON.stringify(salaries));
     localStorage.setItem('payments', JSON.stringify(payments));
+    localStorage.setItem('debts', JSON.stringify(debts));
     localStorage.setItem('users', JSON.stringify(users));
     try {
       await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
-        body: JSON.stringify({ contracts, expenses, salaries, payments, users })
+        body: JSON.stringify({ contracts, expenses, salaries, payments, debts, users })
       });
     } catch (e) {}
   }
@@ -469,7 +562,6 @@
     loadData().finally(function() {
       document.getElementById('loading').classList.remove('show');
 
-      // ئێستا بگەڕێ لە بەکارهێنەران
       var user = users.find(x => x.name === u && x.pass === p);
 
       if (!user) {
@@ -523,6 +615,7 @@
     var n1 = document.getElementById('cName1').value.trim();
     var n2 = document.getElementById('cName2').value.trim();
     var note = document.getElementById('cNote').value.trim();
+    var month = document.getElementById('cMonth').value;
 
     if (!no) {
       var maxNo = 0;
@@ -534,7 +627,7 @@
     }
 
     if (isNaN(p) || !n1 || !n2) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    contracts.push({ id: Date.now(), no: no, price: p, name1: n1, name2: n2, note: note });
+    contracts.push({ id: Date.now(), no: no, price: p, name1: n1, name2: n2, note: note, month: month });
     save(); renderContracts(); renderAccounts();
     ['cNo','cPrice','cName1','cName2','cNote'].forEach(id => document.getElementById(id).value = '');
   }
@@ -563,7 +656,7 @@
   function renderContracts() {
     var b = document.getElementById('cBody');
     if (!contracts.length) {
-      b.innerHTML = '<tr><td colspan="6" class="empty">هیچ عقدێک نییە</td></tr>';
+      b.innerHTML = '<tr><td colspan="7" class="empty">هیچ عقدێک نییە</td></tr>';
     } else {
       b.innerHTML = contracts.map(function(c, index){
         return '<tr>' +
@@ -572,6 +665,7 @@
           '<td>' + c.name1 + '</td>' +
           '<td>' + c.name2 + '</td>' +
           '<td>' + (c.note || '-') + '</td>' +
+          '<td>' + (c.month || '-') + '</td>' +
           '<td><div class="actions">' +
             '<button class="btn-edit" onclick="editContract(' + c.id + ')">دەسکاری</button>' +
             '<button class="btn-del" onclick="delContract(' + c.id + ')">سڕینەوە</button>' +
@@ -588,8 +682,9 @@
     if (!currentUser || currentUser.role !== 'admin') return;
     var d = document.getElementById('eDesc').value.trim();
     var a = parseFloat(document.getElementById('eAmount').value);
+    var month = document.getElementById('eMonth').value;
     if (!d || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    expenses.push({ id: Date.now(), desc: d, amount: a });
+    expenses.push({ id: Date.now(), desc: d, amount: a, month: month });
     save(); renderExpenses(); renderAccounts();
     document.getElementById('eDesc').value = '';
     document.getElementById('eAmount').value = '';
@@ -613,12 +708,13 @@
   function renderExpenses() {
     var b = document.getElementById('eBody');
     if (!expenses.length) {
-      b.innerHTML = '<tr><td colspan="3" class="empty">هیچ مصرفێک نییە</td></tr>';
+      b.innerHTML = '<tr><td colspan="4" class="empty">هیچ مصرفێک نییە</td></tr>';
     } else {
       b.innerHTML = expenses.map(function(e){
         return '<tr>' +
           '<td>' + e.desc + '</td>' +
           '<td>' + fmt(e.amount) + ' $</td>' +
+          '<td>' + (e.month || '-') + '</td>' +
           '<td><div class="actions">' +
             '<button class="btn-edit" onclick="editExpense(' + e.id + ')">دەسکاری</button>' +
             '<button class="btn-del" onclick="delExpense(' + e.id + ')">سڕینەوە</button>' +
@@ -635,8 +731,9 @@
     if (!currentUser || currentUser.role !== 'admin') return;
     var n = document.getElementById('sName').value.trim();
     var a = parseFloat(document.getElementById('sAmount').value);
+    var month = document.getElementById('sMonth').value;
     if (!n || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    salaries.push({ id: Date.now(), name: n, amount: a });
+    salaries.push({ id: Date.now(), name: n, amount: a, month: month });
     save(); renderSalaries(); renderAccounts();
     document.getElementById('sName').value = '';
     document.getElementById('sAmount').value = '';
@@ -660,12 +757,13 @@
   function renderSalaries() {
     var b = document.getElementById('sBody');
     if (!salaries.length) {
-      b.innerHTML = '<tr><td colspan="3" class="empty">هیچ موچەیەک نییە</td></tr>';
+      b.innerHTML = '<tr><td colspan="4" class="empty">هیچ موچەیەک نییە</td></tr>';
     } else {
       b.innerHTML = salaries.map(function(s){
         return '<tr>' +
           '<td>' + s.name + '</td>' +
           '<td>' + fmt(s.amount) + ' $</td>' +
+          '<td>' + (s.month || '-') + '</td>' +
           '<td><div class="actions">' +
             '<button class="btn-edit" onclick="editSalary(' + s.id + ')">دەسکاری</button>' +
             '<button class="btn-del" onclick="delSalary(' + s.id + ')">سڕینەوە</button>' +
@@ -682,8 +780,9 @@
     if (!currentUser || currentUser.role !== 'admin') return;
     var d = document.getElementById('payDesc').value.trim();
     var a = parseFloat(document.getElementById('payAmount').value);
+    var month = document.getElementById('pMonth').value;
     if (!d || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    payments.push({ id: Date.now(), desc: d, amount: a });
+    payments.push({ id: Date.now(), desc: d, amount: a, month: month });
     save(); renderPayments(); renderAccounts();
     document.getElementById('payDesc').value = '';
     document.getElementById('payAmount').value = '';
@@ -699,12 +798,13 @@
   function renderPayments() {
     var b = document.getElementById('pBody');
     if (!payments.length) {
-      b.innerHTML = '<tr><td colspan="3" class="empty">هیچ پێکهێنانێک نییە</td></tr>';
+      b.innerHTML = '<tr><td colspan="4" class="empty">هیچ پێکهێنانێک نییە</td></tr>';
     } else {
       b.innerHTML = payments.map(function(p){
         return '<tr>' +
           '<td>' + p.desc + '</td>' +
           '<td>' + fmt(p.amount) + ' $</td>' +
+          '<td>' + (p.month || '-') + '</td>' +
           '<td><div class="actions">' +
             '<button class="btn-del" onclick="delPayment(' + p.id + ')">سڕینەوە</button>' +
           '</div></td>' +
@@ -713,6 +813,60 @@
     }
     document.getElementById('pTotal').textContent = fmt(payments.reduce((s,p) => s + p.amount, 0));
     document.getElementById('pCount').textContent = payments.length;
+  }
+
+  // ===== قەرز =====
+  function addDebt() {
+    if (!currentUser || currentUser.role !== 'admin') return;
+    var n = document.getElementById('dName').value.trim();
+    var a = document.getElementById('dAmount').value.trim();
+    var note = document.getElementById('dNote').value.trim();
+    if (!n || !a) return alert('تکایە ناو و بڕی پارە پڕبکەرەوە');
+    debts.push({ id: Date.now(), name: n, amount: a, note: note });
+    save(); renderDebts();
+    document.getElementById('dName').value = '';
+    document.getElementById('dAmount').value = '';
+    document.getElementById('dNote').value = '';
+  }
+
+  function delDebt(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
+    if (!confirm('دڵنیایت لە سڕینەوە؟')) return;
+    debts = debts.filter(x => x.id !== id);
+    save(); renderDebts();
+  }
+
+  function editDebt(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
+    var d = debts.find(x => x.id === id);
+    var n = prompt('ناوی کەس:', d.name);
+    var a = prompt('بڕی پارە:', d.amount);
+    var note = prompt('تێبینی:', d.note);
+    if (n && a) {
+      d.name = n; d.amount = a; d.note = note || '';
+      save(); renderDebts();
+    }
+  }
+
+  function renderDebts() {
+    var b = document.getElementById('dBody');
+    if (!debts.length) {
+      b.innerHTML = '<tr><td colspan="4" class="empty">هیچ قەرزێک نییە</td></tr>';
+    } else {
+      b.innerHTML = debts.map(function(d){
+        return '<tr>' +
+          '<td>' + d.name + '</td>' +
+          '<td>' + d.amount + '</td>' +
+          '<td>' + (d.note || '-') + '</td>' +
+          '<td><div class="actions">' +
+            '<button class="btn-edit" onclick="editDebt(' + d.id + ')">دەسکاری</button>' +
+            '<button class="btn-del" onclick="delDebt(' + d.id + ')">سڕینەوە</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+    document.getElementById('dCount').textContent = debts.length;
+    document.getElementById('dTotal').textContent = debts.length;
   }
 
   // ===== حسابات =====
@@ -729,6 +883,28 @@
     document.getElementById('sumExpense').textContent = fmt(exp);
     document.getElementById('sumSalary').textContent = fmt(sal);
     document.getElementById('sumPayment').textContent = fmt(pay);
+
+    // مانگانە
+    var b = document.getElementById('monthsBody');
+    var rows = '';
+    for (var m = 1; m <= 12; m++) {
+      var mIncome = contracts.filter(c => c.month == m).reduce((s,c) => s + c.price, 0);
+      var mExp = expenses.filter(e => e.month == m).reduce((s,e) => s + e.amount, 0);
+      var mSal = salaries.filter(s => s.month == m).reduce((s,x) => s + x.amount, 0);
+      var mPay = payments.filter(p => p.month == m).reduce((s,p) => s + p.amount, 0);
+      var mExpense = mExp + mSal + mPay;
+      var mBalance = mIncome - mExpense;
+      if (mIncome || mExpense) {
+        rows += '<tr>' +
+          '<td>مانگی ' + m + '</td>' +
+          '<td style="color:var(--green);">' + fmt(mIncome) + ' $</td>' +
+          '<td style="color:var(--red);">' + fmt(mExpense) + ' $</td>' +
+          '<td style="color:' + (mBalance >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + fmt(mBalance) + ' $</td>' +
+        '</tr>';
+      }
+    }
+    if (!rows) rows = '<tr><td colspan="4" class="empty">هیچ حساباتی مانگانە نییە</td></tr>';
+    b.innerHTML = rows;
   }
 
   // ===== بەکارهێنەران =====
@@ -753,7 +929,7 @@
     document.getElementById('userName').value = '';
     document.getElementById('userPass').value = '';
     msg.className = 'msg ok';
-    msg.textContent = '✅ بەکارهێنەر زیاد کرا (لە JSONBin پاشەکەوت کرا)';
+    msg.textContent = '✅ بەکارهێنەر زیاد کرا';
   }
 
   function delUser(id) {
@@ -808,12 +984,12 @@
   function clearAll() {
     if (!currentUser || currentUser.role !== 'admin') return;
     if (!confirm('دڵنیایت هەموو داتاکان بسڕدرێنەوە؟')) return;
-    contracts = []; expenses = []; salaries = []; payments = [];
+    contracts = []; expenses = []; salaries = []; payments = []; debts = [];
     save(); renderAll();
   }
 
   function renderAll() {
-    renderContracts(); renderExpenses(); renderSalaries(); renderPayments(); renderAccounts(); renderUsers();
+    renderContracts(); renderExpenses(); renderSalaries(); renderPayments(); renderDebts(); renderAccounts(); renderUsers();
   }
 </script>
 
