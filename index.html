@@ -63,13 +63,13 @@
   .section-header h2 { color: var(--cyan); font-size: 25px; display: flex; align-items: center; gap: 10px; text-shadow: 0 0 18px rgba(56,189,248,0.25); }
   .section-header .count { position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; padding: 5px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; box-shadow: 0 4px 14px rgba(0,198,255,0.35); }
 
-  .form-box, .edit-section, .table-wrap { background: var(--card); backdrop-filter: blur(18px); border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
-  .form-box, .edit-section { padding: 26px; margin-bottom: 22px; text-align: center; }
-  .form-box h3, .edit-section h3 { color: var(--cyan); margin-bottom: 18px; font-size: 17px; letter-spacing: 0.5px; }
+  .form-box, .table-wrap { background: var(--card); backdrop-filter: blur(18px); border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+  .form-box { padding: 26px; margin-bottom: 22px; text-align: center; }
+  .form-box h3 { color: var(--cyan); margin-bottom: 18px; font-size: 17px; }
 
   .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .form-row input, .form-row select { padding: 14px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; transition: 0.3s; }
-  .form-row input:focus, .form-row select:focus { outline: none; border-color: var(--cyan); background: rgba(56,189,248,0.09); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
+  .form-row input:focus { outline: none; border-color: var(--cyan); background: rgba(56,189,248,0.09); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
 
   .btn { padding: 14px 30px; background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.3s; box-shadow: 0 6px 20px rgba(0,198,255,0.28); }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,198,255,0.45); }
@@ -80,7 +80,6 @@
   thead { background: linear-gradient(90deg, rgba(0,198,255,0.10), rgba(99,102,241,0.10)); }
   th { padding: 18px 14px; text-align: center; color: var(--cyan); font-weight: bold; font-size: 14px; white-space: nowrap; border-bottom: 1px solid rgba(56,189,248,0.22); }
   td { padding: 16px 14px; text-align: center; border-top: 1px solid var(--border); font-size: 14px; }
-  tbody tr { transition: 0.2s; }
   tbody tr:hover { background: rgba(56,189,248,0.07); }
   td:first-child { font-weight: bold; color: var(--cyan); font-size: 15px; }
 
@@ -92,11 +91,8 @@
   .btn-del:hover { transform: scale(1.05); }
 
   .empty { text-align: center; color: #64748b; padding: 40px; font-style: italic; }
-
-  .total-box { background: linear-gradient(135deg, rgba(0,198,255,0.13), rgba(99,102,241,0.13)); padding: 20px 32px; border-radius: 16px; margin: 22px auto; border: 1px solid rgba(56,189,248,0.42); display: flex; align-items: center; justify-content: center; gap: 12px; width: fit-content; box-shadow: 0 8px 28px rgba(0,198,255,0.15); }
-  .total-box span { color: var(--muted); font-size: 15px; }
+  .total-box { background: linear-gradient(135deg, rgba(0,198,255,0.13), rgba(99,102,241,0.13)); padding: 20px 32px; border-radius: 16px; margin: 22px auto; border: 1px solid rgba(56,189,248,0.42); display: flex; align-items: center; justify-content: center; gap: 12px; width: fit-content; }
   .total-box strong { color: var(--cyan); font-size: 24px; font-weight: bold; }
-
   .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
   .msg { margin-top: 12px; font-size: 14px; text-align: center; }
   .msg.ok { color: var(--green); }
@@ -118,7 +114,7 @@
   #loading { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 9999; font-size: 22px; color: var(--cyan); backdrop-filter: blur(6px); }
   #loading.show { display: flex; }
 
-  /* ===== لاپەڕەی بینەر (کارمەند) ===== */
+  /* ===== لاپەڕەی بینەر ===== */
   #viewerApp { display: none; }
   .viewer-wrap { padding: 50px 20px; text-align: center; max-width: 1000px; margin: 0 auto; }
   .viewer-title { color: var(--cyan); font-size: 32px; margin-bottom: 40px; text-shadow: 0 0 25px rgba(56,189,248,0.35); }
@@ -361,7 +357,7 @@
   </div>
 </div>
 
-<!-- ===== لاپەڕەی بینەر (بەکارهێنەری تر) ===== -->
+<!-- ===== لاپەڕەی بینەر ===== -->
 <div id="viewerApp">
   <header>
     <div class="logo">🚗 کۆمپانیای نوزاد صلاح قادر</div>
@@ -385,14 +381,17 @@
 
   var contracts = [], expenses = [], salaries = [], payments = [];
   var currentUser = null;
-
-  // بەکارهێنەران
   var users = [];
+
+  // بەکارهێنەری سەرەتایی (ئەدمین)
+  var defaultAdmin = { id: 1, name: 'admin', pass: '123456', role: 'admin' };
+
+  // بارکردنی بەکارهێنەران لە localStorage وەک fallback
   try {
     users = JSON.parse(localStorage.getItem('users')) || [];
   } catch(e) {}
   if (!users.length) {
-    users = [{ id: 1, name: 'admin', pass: '123456', role: 'admin' }];
+    users = [defaultAdmin];
     localStorage.setItem('users', JSON.stringify(users));
   }
 
@@ -416,12 +415,26 @@
       expenses = record.expenses || [];
       salaries = record.salaries || [];
       payments = record.payments || [];
+
+      // بەکارهێنەران لە JSONBin
+      if (record.users && record.users.length) {
+        users = record.users;
+        localStorage.setItem('users', JSON.stringify(users));
+      } else {
+        // ئەگەر لە JSONBin نەبوو، admin زیاد بکە
+        if (!users.find(x => x.role === 'admin')) {
+          users.push(defaultAdmin);
+        }
+        // پاشەکەوت لە JSONBin
+        await save();
+      }
     } catch (e) {
       try {
         contracts = JSON.parse(localStorage.getItem('contracts')) || [];
         expenses = JSON.parse(localStorage.getItem('expenses')) || [];
         salaries = JSON.parse(localStorage.getItem('salaries')) || [];
         payments = JSON.parse(localStorage.getItem('payments')) || [];
+        users = JSON.parse(localStorage.getItem('users')) || [defaultAdmin];
       } catch(err) {}
     }
   }
@@ -431,11 +444,12 @@
     localStorage.setItem('expenses', JSON.stringify(expenses));
     localStorage.setItem('salaries', JSON.stringify(salaries));
     localStorage.setItem('payments', JSON.stringify(payments));
+    localStorage.setItem('users', JSON.stringify(users));
     try {
       await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
-        body: JSON.stringify({ contracts, expenses, salaries, payments })
+        body: JSON.stringify({ contracts, expenses, salaries, payments, users })
       });
     } catch (e) {}
   }
@@ -443,25 +457,35 @@
   function login() {
     var u = document.getElementById('u').value.trim();
     var p = document.getElementById('p').value.trim();
-    var user = users.find(x => x.name === u && x.pass === p);
-    if (!user) {
-      document.getElementById('err').textContent = '❌ ناو یان پاسوۆرد هەڵەیە!';
+
+    if (!u || !p) {
+      document.getElementById('err').textContent = '⚠️ ناو و پاسوۆرد پڕبکەرەوە';
       return;
     }
 
-    currentUser = user;
-
-    if (document.getElementById('remember').checked) {
-      localStorage.setItem('rememberUser', u);
-    } else {
-      localStorage.removeItem('rememberUser');
-    }
-
-    document.getElementById('login').style.display = 'none';
+    document.getElementById('err').textContent = '';
     document.getElementById('loading').classList.add('show');
 
     loadData().finally(function() {
       document.getElementById('loading').classList.remove('show');
+
+      // ئێستا بگەڕێ لە بەکارهێنەران
+      var user = users.find(x => x.name === u && x.pass === p);
+
+      if (!user) {
+        document.getElementById('err').textContent = '❌ ناو یان پاسوۆرد هەڵەیە!';
+        return;
+      }
+
+      currentUser = user;
+
+      if (document.getElementById('remember').checked) {
+        localStorage.setItem('rememberUser', u);
+      } else {
+        localStorage.removeItem('rememberUser');
+      }
+
+      document.getElementById('login').style.display = 'none';
 
       if (user.role === 'admin') {
         document.getElementById('app').style.display = 'block';
@@ -724,12 +748,12 @@
       return;
     }
     users.push({ id: Date.now(), name: n, pass: p, role: 'viewer' });
-    localStorage.setItem('users', JSON.stringify(users));
+    save();
     renderUsers();
     document.getElementById('userName').value = '';
     document.getElementById('userPass').value = '';
     msg.className = 'msg ok';
-    msg.textContent = '✅ بەکارهێنەر زیاد کرا';
+    msg.textContent = '✅ بەکارهێنەر زیاد کرا (لە JSONBin پاشەکەوت کرا)';
   }
 
   function delUser(id) {
@@ -741,7 +765,7 @@
     }
     if (!confirm('دڵنیایت لە سڕینەوە؟')) return;
     users = users.filter(x => x.id !== id);
-    localStorage.setItem('users', JSON.stringify(users));
+    save();
     renderUsers();
   }
 
@@ -774,7 +798,7 @@
     if (admin) {
       admin.name = u;
       admin.pass = p;
-      localStorage.setItem('users', JSON.stringify(users));
+      save();
       document.getElementById('msg').textContent = '✅ پاشەکەوت کرا';
       document.getElementById('newU').value = '';
       document.getElementById('newP').value = '';
