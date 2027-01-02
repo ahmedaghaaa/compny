@@ -121,10 +121,19 @@
   .year-input {
     padding: 10px 16px; border: 1px solid rgba(255,255,255,0.12);
     border-radius: 10px; background: rgba(255,255,255,0.05);
-    color: #fff; font-size: 14px; width: 90px; text-align: center;
-    font-weight: bold;
+    color: #fff; font-size: 14px; width: 100px; text-align: center;
+    font-weight: bold; cursor: pointer;
   }
   .year-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
+  .year-input option { background: #0f1626; color: #fff; }
+
+  .today-box {
+    text-align: center; color: var(--muted); font-size: 15px;
+    margin-bottom: 18px; padding: 12px;
+    background: var(--card); border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .today-box strong { color: var(--cyan); font-size: 17px; }
 
   #loading { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 9999; font-size: 22px; color: var(--cyan); backdrop-filter: blur(6px); }
   #loading.show { display: flex; }
@@ -170,7 +179,7 @@
     .big-number-card .num { font-size: 68px; }
     .viewer-title { font-size: 24px; }
     .month-btn { padding: 9px 14px; font-size: 13px; }
-    .year-input { width: 80px; font-size: 13px; }
+    .year-input { width: 85px; font-size: 13px; }
   }
 </style>
 </head>
@@ -239,6 +248,8 @@
         <span class="count" id="cCount">0</span>
       </div>
 
+      <div class="today-box">📅 ئەمرۆ: <strong id="todayContracts"></strong></div>
+
       <div class="form-box">
         <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
@@ -254,7 +265,16 @@
           <button class="month-btn" onclick="filterContracts(10, this)">10</button>
           <button class="month-btn" onclick="filterContracts(11, this)">11</button>
           <button class="month-btn" onclick="filterContracts(12, this)">12</button>
-          <input type="number" class="year-input" id="cYear" value="2027" onchange="filterContractsYear()">
+          <select class="year-input" id="cYear" onchange="filterContractsYear()">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+          </select>
         </div>
       </div>
 
@@ -284,6 +304,8 @@
     <div class="section" id="expenses">
       <div class="section-header"><h2>🛒 مصرف</h2><span class="count" id="eCount">0</span></div>
 
+      <div class="today-box">📅 ئەمرۆ: <strong id="todayExpenses"></strong></div>
+
       <div class="form-box">
         <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
@@ -299,7 +321,16 @@
           <button class="month-btn" onclick="filterExpenses(10, this)">10</button>
           <button class="month-btn" onclick="filterExpenses(11, this)">11</button>
           <button class="month-btn" onclick="filterExpenses(12, this)">12</button>
-          <input type="number" class="year-input" id="eYear" value="2027" onchange="filterExpensesYear()">
+          <select class="year-input" id="eYear" onchange="filterExpensesYear()">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+          </select>
         </div>
       </div>
 
@@ -322,6 +353,8 @@
     <div class="section" id="salaries">
       <div class="section-header"><h2>💵 موچە</h2><span class="count" id="sCount">0</span></div>
 
+      <div class="today-box">📅 ئەمرۆ: <strong id="todaySalaries"></strong></div>
+
       <div class="form-box">
         <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
@@ -337,7 +370,16 @@
           <button class="month-btn" onclick="filterSalaries(10, this)">10</button>
           <button class="month-btn" onclick="filterSalaries(11, this)">11</button>
           <button class="month-btn" onclick="filterSalaries(12, this)">12</button>
-          <input type="number" class="year-input" id="sYear" value="2027" onchange="filterSalariesYear()">
+          <select class="year-input" id="sYear" onchange="filterSalariesYear()">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+          </select>
         </div>
       </div>
 
@@ -360,6 +402,8 @@
     <div class="section" id="payments">
       <div class="section-header"><h2>🧮 پێکهێنان</h2><span class="count" id="pCount">0</span></div>
 
+      <div class="today-box">📅 ئەمرۆ: <strong id="todayPayments"></strong></div>
+
       <div class="form-box">
         <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
@@ -375,7 +419,16 @@
           <button class="month-btn" onclick="filterPayments(10, this)">10</button>
           <button class="month-btn" onclick="filterPayments(11, this)">11</button>
           <button class="month-btn" onclick="filterPayments(12, this)">12</button>
-          <input type="number" class="year-input" id="pYear" value="2027" onchange="filterPaymentsYear()">
+          <select class="year-input" id="pYear" onchange="filterPaymentsYear()">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+          </select>
         </div>
       </div>
 
@@ -419,6 +472,8 @@
     <div class="section" id="accounts">
       <div class="section-header"><h2>💰 حسابات</h2></div>
 
+      <div class="today-box">📅 ئەمرۆ: <strong id="todayAccounts"></strong></div>
+
       <div class="form-box">
         <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
@@ -434,7 +489,16 @@
           <button class="month-btn" onclick="showMonth(10, this)">10</button>
           <button class="month-btn" onclick="showMonth(11, this)">11</button>
           <button class="month-btn" onclick="showMonth(12, this)">12</button>
-          <input type="number" class="year-input" id="aYear" value="2027" onchange="showMonth(currentAccountMonth, null)">
+          <select class="year-input" id="aYear" onchange="showMonth(currentAccountMonth, null)">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+          </select>
         </div>
       </div>
 
@@ -516,6 +580,8 @@
   <div class="viewer-wrap">
     <div class="viewer-title">📊 ئاماری عقدەکان</div>
 
+    <div class="today-box" style="margin-bottom:25px;">📅 ئەمرۆ: <strong id="todayViewer"></strong></div>
+
     <div class="viewer-month-box">
       <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
       <div class="month-btns">
@@ -531,7 +597,16 @@
         <button class="month-btn" onclick="showViewerMonth(10, this)">10</button>
         <button class="month-btn" onclick="showViewerMonth(11, this)">11</button>
         <button class="month-btn" onclick="showViewerMonth(12, this)">12</button>
-        <input type="number" class="year-input" id="viewerYear" value="2027" onchange="showViewerMonth(currentViewerMonth, null)">
+        <select class="year-input" id="viewerYear" onchange="showViewerMonth(currentViewerMonth, null)">
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+          <option value="2027" selected>2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+          <option value="2031">2031</option>
+          <option value="2032">2032</option>
+        </select>
       </div>
     </div>
 
@@ -553,7 +628,8 @@
   var currentUser = null;
   var users = [];
 
-  var defaultAdmin = { id: 1, name: 'admin', pass: '123456', role: 'admin' };
+  // بەڕێوەبەری نوێ: ahmed / 434
+  var defaultAdmin = { id: 1, name: 'ahmed', pass: '434', role: 'admin' };
 
   var filterContractMonth = 1, filterContractYear = 2027;
   var filterExpenseMonth = 1, filterExpenseYear = 2027;
@@ -577,6 +653,29 @@
       document.getElementById('remember').checked = true;
     }
   });
+
+  // ===== بەرواری ئەمرۆ =====
+  function getToday() {
+    var now = new Date();
+    return {
+      year: now.getFullYear(),
+      month: now.getMonth() + 1,
+      day: now.getDate()
+    };
+  }
+
+  function formatToday() {
+    var t = getToday();
+    return t.year + '/' + String(t.month).padStart(2, '0') + '/' + String(t.day).padStart(2, '0');
+  }
+
+  function showTodayEverywhere() {
+    var d = formatToday();
+    ['todayContracts','todayExpenses','todaySalaries','todayPayments','todayAccounts','todayViewer'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = d;
+    });
+  }
 
   async function loadData() {
     try {
@@ -645,6 +744,7 @@
       else localStorage.removeItem('rememberUser');
 
       document.getElementById('login').style.display = 'none';
+      showTodayEverywhere();
 
       if (user.role === 'admin') {
         document.getElementById('app').style.display = 'block';
@@ -1063,6 +1163,7 @@
 
   function renderAll() {
     renderContracts(); renderExpenses(); renderSalaries(); renderPayments(); renderDebts(); renderAccounts(); renderUsers();
+    showTodayEverywhere();
   }
 </script>
 
