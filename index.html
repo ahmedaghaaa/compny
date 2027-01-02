@@ -6,292 +6,86 @@
 <title>کۆمپانیای نوزاد صلاح قادر</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   :root {
-    --bg-dark: #070b14;
-    --bg-mid: #0f1626;
-    --cyan: #38bdf8;
-    --blue: #00c6ff;
-    --indigo: #6366f1;
-    --gold: #f5b301;
-    --green: #22c55e;
-    --red: #ef4444;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --card: rgba(15, 22, 38, 0.72);
-    --border: rgba(255, 255, 255, 0.08);
+    --bg-dark: #070b14; --cyan: #38bdf8; --blue: #00c6ff; --indigo: #6366f1;
+    --green: #22c55e; --red: #ef4444; --gold: #f5b301; --text: #f1f5f9; --muted: #94a3b8;
+    --card: rgba(15, 22, 38, 0.72); --border: rgba(255, 255, 255, 0.08);
   }
-
-  body {
-    font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif;
-    background: var(--bg-dark);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
+  body { font-family: 'Calibri', 'Segoe UI', Tahoma, sans-serif; background: var(--bg-dark); color: var(--text); min-height: 100vh; overflow-x: hidden; }
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
+    content: ''; position: fixed; inset: 0;
     background:
       radial-gradient(800px circle at 88% 12%, rgba(0,198,255,0.22), transparent 55%),
       radial-gradient(750px circle at 10% 85%, rgba(99,102,241,0.25), transparent 55%),
-      radial-gradient(500px circle at 50% 45%, rgba(56,189,248,0.08), transparent 70%),
       linear-gradient(135deg, #070b14 0%, #0f1626 50%, #070b14 100%);
     z-index: -1;
   }
 
   /* ===== چوونەژوورەوە ===== */
-  #login {
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-  }
-  .login-title {
-    text-align: center;
-    margin-bottom: 40px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .login-title h1 {
-    color: #fff;
-    font-size: 52px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-    text-shadow: 0 0 45px rgba(0,198,255,0.65);
-    text-align: center;
-    line-height: 1.2;
-  }
-  .login-title p {
-    color: var(--muted);
-    font-size: 16px;
-    letter-spacing: 2px;
-  }
-
-  .login-box {
-    background: rgba(15, 22, 38, 0.78);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    padding: 38px 34px;
-    border-radius: 22px;
-    width: 410px;
-    max-width: 100%;
-    border: 1px solid rgba(56,189,248,0.28);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.75), 0 0 90px rgba(0,198,255,0.12);
-    animation: loginAppear 0.7s ease-out;
-  }
-  @keyframes loginAppear {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  #login { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+  .login-title { text-align: center; margin-bottom: 40px; width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .login-title h1 { color: #fff; font-size: 52px; font-weight: bold; letter-spacing: 3px; margin-bottom: 12px; text-shadow: 0 0 45px rgba(0,198,255,0.65); text-align: center; line-height: 1.2; }
+  .login-title p { color: var(--muted); font-size: 16px; letter-spacing: 2px; }
+  .login-box { background: rgba(15, 22, 38, 0.78); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); padding: 38px 34px; border-radius: 22px; width: 410px; max-width: 100%; border: 1px solid rgba(56,189,248,0.28); box-shadow: 0 30px 80px rgba(0,0,0,0.75), 0 0 90px rgba(0,198,255,0.12); animation: loginAppear 0.7s ease-out; }
+  @keyframes loginAppear { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
   .login-box h2 { color: #fff; text-align: center; font-size: 21px; margin-bottom: 6px; }
-  .login-box .line {
-    width: 64px; height: 3px;
-    background: linear-gradient(90deg, var(--blue), var(--indigo));
-    margin: 0 auto 24px; border-radius: 3px;
-  }
-  .field-label {
-    display: block; color: var(--text); font-size: 14px;
-    margin-bottom: 6px; margin-top: 14px;
-  }
+  .login-box .line { width: 64px; height: 3px; background: linear-gradient(90deg, var(--blue), var(--indigo)); margin: 0 auto 24px; border-radius: 3px; }
+  .field-label { display: block; color: var(--text); font-size: 14px; margin-bottom: 6px; margin-top: 14px; }
   .input-wrap { position: relative; }
-  .input-wrap input {
-    width: 100%; padding: 15px 44px 15px 15px;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 13px;
-    background: rgba(255,255,255,0.05);
-    color: #fff; font-size: 15px; transition: 0.3s;
-  }
-  .input-wrap input:focus {
-    outline: none; border-color: var(--cyan);
-    background: rgba(56,189,248,0.08);
-    box-shadow: 0 0 0 4px rgba(56,189,248,0.15);
-  }
-  .input-wrap .ico {
-    position: absolute; left: 15px; top: 50%;
-    transform: translateY(-50%); color: var(--cyan); font-size: 17px;
-  }
-  .remember-row {
-    display: flex; align-items: center; gap: 8px;
-    margin: 18px 0 22px; font-size: 14px;
-  }
-  .remember-row input[type="checkbox"] {
-    width: 18px; height: 18px; accent-color: var(--cyan); cursor: pointer;
-  }
-  .login-btn {
-    width: 100%; padding: 16px;
-    background: linear-gradient(90deg, #00c6ff, #4f46e5);
-    color: #fff; border: none; border-radius: 13px;
-    font-weight: bold; font-size: 16px; cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 10px 28px rgba(0,198,255,0.32);
-  }
-  .login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 38px rgba(0,198,255,0.48);
-  }
+  .input-wrap input { width: 100%; padding: 15px 44px 15px 15px; border: 1px solid rgba(255,255,255,0.12); border-radius: 13px; background: rgba(255,255,255,0.05); color: #fff; font-size: 15px; transition: 0.3s; }
+  .input-wrap input:focus { outline: none; border-color: var(--cyan); background: rgba(56,189,248,0.08); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
+  .input-wrap .ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 17px; }
+  .remember-row { display: flex; align-items: center; gap: 8px; margin: 18px 0 22px; font-size: 14px; }
+  .remember-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cyan); cursor: pointer; }
+  .login-btn { width: 100%; padding: 16px; background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; border: none; border-radius: 13px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s; box-shadow: 0 10px 28px rgba(0,198,255,0.32); }
+  .login-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(0,198,255,0.48); }
   #err { color: var(--red); margin-top: 14px; font-size: 14px; text-align: center; min-height: 20px; }
   .login-footer { margin-top: 22px; color: var(--muted); font-size: 12px; text-align: center; }
 
   /* ===== سیستەم ===== */
   #app { display: none; }
-
-  header {
-    background: rgba(7, 11, 20, 0.85);
-    backdrop-filter: blur(22px);
-    padding: 16px 26px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(56,189,248,0.22);
-    position: sticky; top: 0; z-index: 100;
-  }
-  header .logo {
-    font-size: 24px; font-weight: bold; color: var(--cyan);
-    display: flex; align-items: center; gap: 10px;
-    text-shadow: 0 0 22px rgba(56,189,248,0.35);
-  }
-  header .logout {
-    background: rgba(239,68,68,0.15);
-    padding: 10px 18px; border-radius: 11px;
-    color: #ff8a8a; border: 1px solid rgba(239,68,68,0.35);
-    cursor: pointer; font-size: 14px; transition: 0.3s;
-  }
+  header { background: rgba(7, 11, 20, 0.85); backdrop-filter: blur(22px); padding: 16px 26px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(56,189,248,0.22); position: sticky; top: 0; z-index: 100; }
+  header .logo { font-size: 24px; font-weight: bold; color: var(--cyan); display: flex; align-items: center; gap: 10px; text-shadow: 0 0 22px rgba(56,189,248,0.35); }
+  header .logout { background: rgba(239,68,68,0.15); padding: 10px 18px; border-radius: 11px; color: #ff8a8a; border: 1px solid rgba(239,68,68,0.35); cursor: pointer; font-size: 14px; transition: 0.3s; }
   header .logout:hover { background: var(--red); color: #fff; transform: translateY(-1px); }
 
-  /* ===== تابەکان ===== */
-  .tabs {
-    display: flex; gap: 10px; padding: 18px 26px;
-    flex-wrap: wrap; justify-content: center;
-    background: rgba(15, 22, 38, 0.45);
-    border-bottom: 1px solid var(--border);
-  }
-  .tab {
-    padding: 14px 24px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    cursor: pointer; color: #cbd5e1;
-    font-size: 16px; font-weight: 500;
-    transition: all 0.28s cubic-bezier(.16,1,.3,1);
-    display: flex; align-items: center; gap: 8px;
-  }
-  .tab:hover {
-    border-color: var(--cyan); color: #fff;
-    transform: translateY(-3px);
-    background: rgba(56,189,248,0.10);
-  }
-  .tab.active {
-    background: linear-gradient(90deg, #00c6ff, #4f46e5);
-    color: #fff; font-weight: bold; border-color: transparent;
-    box-shadow: 0 8px 24px rgba(0,198,255,0.38);
-    transform: translateY(-2px);
-  }
+  .tabs { display: flex; gap: 10px; padding: 18px 26px; flex-wrap: wrap; justify-content: center; background: rgba(15, 22, 38, 0.45); border-bottom: 1px solid var(--border); }
+  .tab { padding: 14px 24px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; color: #cbd5e1; font-size: 16px; font-weight: 500; transition: all 0.28s cubic-bezier(.16,1,.3,1); display: flex; align-items: center; gap: 8px; }
+  .tab:hover { border-color: var(--cyan); color: #fff; transform: translateY(-3px); background: rgba(56,189,248,0.10); }
+  .tab.active { background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; font-weight: bold; border-color: transparent; box-shadow: 0 8px 24px rgba(0,198,255,0.38); transform: translateY(-2px); }
 
   .content { padding: 26px; max-width: 1300px; margin: 0 auto; }
   .section { display: none; animation: fadeIn 0.4s ease; }
   .section.active { display: block; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-  .section-header {
-    display: flex; justify-content: center; align-items: center;
-    margin-bottom: 22px; padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-  }
-  .section-header h2 {
-    color: var(--cyan); font-size: 25px;
-    display: flex; align-items: center; gap: 10px;
-    text-shadow: 0 0 18px rgba(56,189,248,0.25);
-  }
-  .section-header .count {
-    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-    background: linear-gradient(90deg, #00c6ff, #4f46e5);
-    color: #fff; padding: 5px 15px; border-radius: 20px;
-    font-size: 13px; font-weight: bold;
-    box-shadow: 0 4px 14px rgba(0,198,255,0.35);
-  }
+  .section-header { display: flex; justify-content: center; align-items: center; margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border); position: relative; }
+  .section-header h2 { color: var(--cyan); font-size: 25px; display: flex; align-items: center; gap: 10px; text-shadow: 0 0 18px rgba(56,189,248,0.25); }
+  .section-header .count { position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; padding: 5px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; box-shadow: 0 4px 14px rgba(0,198,255,0.35); }
 
-  .form-box, .edit-section, .table-wrap {
-    background: var(--card);
-    backdrop-filter: blur(18px);
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
-  }
+  .form-box, .edit-section, .table-wrap { background: var(--card); backdrop-filter: blur(18px); border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
   .form-box, .edit-section { padding: 26px; margin-bottom: 22px; text-align: center; }
-  .edit-section { margin-top: 22px; }
-  .form-box h3, .edit-section h3 {
-    color: var(--cyan); margin-bottom: 18px; font-size: 17px;
-    letter-spacing: 0.5px;
-  }
+  .form-box h3, .edit-section h3 { color: var(--cyan); margin-bottom: 18px; font-size: 17px; letter-spacing: 0.5px; }
 
-  .form-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px; margin-bottom: 18px;
-  }
-  .form-row input, .form-row select {
-    padding: 14px 16px;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 12px;
-    background: rgba(255,255,255,0.05);
-    color: #fff; font-size: 14px; transition: 0.3s;
-  }
-  .form-row input:focus, .form-row select:focus {
-    outline: none; border-color: var(--cyan);
-    background: rgba(56,189,248,0.09);
-    box-shadow: 0 0 0 4px rgba(56,189,248,0.15);
-  }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .form-row input, .form-row select { padding: 14px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; transition: 0.3s; }
+  .form-row input:focus, .form-row select:focus { outline: none; border-color: var(--cyan); background: rgba(56,189,248,0.09); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
 
-  .btn {
-    padding: 14px 30px;
-    background: linear-gradient(90deg, #00c6ff, #4f46e5);
-    color: #fff; border: none; border-radius: 12px;
-    font-weight: bold; cursor: pointer; font-size: 14px;
-    transition: 0.3s;
-    box-shadow: 0 6px 20px rgba(0,198,255,0.28);
-  }
+  .btn { padding: 14px 30px; background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.3s; box-shadow: 0 6px 20px rgba(0,198,255,0.28); }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,198,255,0.45); }
   .btn-red { background: linear-gradient(90deg, #ef4444, #b91c1c) !important; }
 
-  /* ===== تابڵ (دیزاینی نوێ) ===== */
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; min-width: 620px; }
   thead { background: linear-gradient(90deg, rgba(0,198,255,0.10), rgba(99,102,241,0.10)); }
-  th {
-    padding: 18px 14px; text-align: center; color: var(--cyan);
-    font-weight: bold; font-size: 14px; white-space: nowrap;
-    border-bottom: 1px solid rgba(56,189,248,0.22);
-  }
-  td {
-    padding: 16px 14px; text-align: center;
-    border-top: 1px solid var(--border); font-size: 14px;
-  }
+  th { padding: 18px 14px; text-align: center; color: var(--cyan); font-weight: bold; font-size: 14px; white-space: nowrap; border-bottom: 1px solid rgba(56,189,248,0.22); }
+  td { padding: 16px 14px; text-align: center; border-top: 1px solid var(--border); font-size: 14px; }
   tbody tr { transition: 0.2s; }
   tbody tr:hover { background: rgba(56,189,248,0.07); }
-
-  /* ژمارەی عقد بە شێوەیەکی جوان */
-  td:first-child {
-    font-weight: bold;
-    color: var(--cyan);
-    font-size: 15px;
-  }
+  td:first-child { font-weight: bold; color: var(--cyan); font-size: 15px; }
 
   .actions { display: flex; gap: 8px; justify-content: center; }
-  .actions button {
-    padding: 8px 16px; border: none; border-radius: 9px;
-    cursor: pointer; font-size: 13px; font-weight: bold;
-    transition: 0.2s;
-  }
+  .actions button { padding: 8px 16px; border: none; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: bold; transition: 0.2s; }
   .btn-edit { background: linear-gradient(90deg, #3b82f6, #2563eb); color: #fff; }
   .btn-edit:hover { transform: scale(1.05); }
   .btn-del { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
@@ -299,41 +93,17 @@
 
   .empty { text-align: center; color: #64748b; padding: 40px; font-style: italic; }
 
-  .total-box {
-    background: linear-gradient(135deg, rgba(0,198,255,0.13), rgba(99,102,241,0.13));
-    padding: 20px 32px;
-    border-radius: 16px;
-    margin: 22px auto;
-    border: 1px solid rgba(56,189,248,0.42);
-    display: flex; align-items: center; justify-content: center;
-    gap: 12px; width: fit-content;
-    box-shadow: 0 8px 28px rgba(0,198,255,0.15);
-  }
+  .total-box { background: linear-gradient(135deg, rgba(0,198,255,0.13), rgba(99,102,241,0.13)); padding: 20px 32px; border-radius: 16px; margin: 22px auto; border: 1px solid rgba(56,189,248,0.42); display: flex; align-items: center; justify-content: center; gap: 12px; width: fit-content; box-shadow: 0 8px 28px rgba(0,198,255,0.15); }
   .total-box span { color: var(--muted); font-size: 15px; }
   .total-box strong { color: var(--cyan); font-size: 24px; font-weight: bold; }
 
-  .settings-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;
-  }
-
+  .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
   .msg { margin-top: 12px; font-size: 14px; text-align: center; }
   .msg.ok { color: var(--green); }
   .msg.err { color: var(--red); }
 
-  .summary-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px; margin-top: 18px;
-  }
-  .summary-card {
-    background: var(--card);
-    backdrop-filter: blur(18px);
-    padding: 32px;
-    border-radius: 20px;
-    border: 2px solid var(--border);
-    text-align: center;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
-    transition: 0.3s;
-  }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .summary-card { background: var(--card); backdrop-filter: blur(18px); padding: 32px; border-radius: 20px; border: 2px solid var(--border); text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,0.5); transition: 0.3s; }
   .summary-card:hover { transform: translateY(-7px); }
   .summary-card.income { border-color: rgba(34,197,94,0.5); }
   .summary-card.expense { border-color: rgba(239,68,68,0.5); }
@@ -345,14 +115,28 @@
   .summary-card.expense .value { color: var(--red); }
   .summary-card.balance .value { color: var(--cyan); }
 
-  #loading {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.85);
-    display: none; justify-content: center; align-items: center;
-    z-index: 9999; font-size: 22px; color: var(--cyan);
-    backdrop-filter: blur(6px);
-  }
+  #loading { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 9999; font-size: 22px; color: var(--cyan); backdrop-filter: blur(6px); }
   #loading.show { display: flex; }
+
+  /* ===== لاپەڕەی بینەر (کارمەند) ===== */
+  #viewerApp { display: none; }
+  .viewer-wrap { padding: 50px 20px; text-align: center; max-width: 1000px; margin: 0 auto; }
+  .viewer-title { color: var(--cyan); font-size: 32px; margin-bottom: 40px; text-shadow: 0 0 25px rgba(56,189,248,0.35); }
+  .big-numbers { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+  .big-number-card {
+    background: var(--card); backdrop-filter: blur(18px);
+    border: 2px solid rgba(56,189,248,0.5); border-radius: 28px;
+    padding: 45px 70px; min-width: 280px; text-align: center;
+    box-shadow: 0 20px 60px rgba(0,198,255,0.25), 0 0 80px rgba(56,189,248,0.1);
+    animation: pulseCard 3s ease-in-out infinite;
+  }
+  @keyframes pulseCard {
+    0%, 100% { box-shadow: 0 20px 60px rgba(0,198,255,0.25), 0 0 80px rgba(56,189,248,0.1); }
+    50% { box-shadow: 0 20px 70px rgba(0,198,255,0.4), 0 0 100px rgba(56,189,248,0.2); }
+  }
+  .big-number-card .label { color: var(--muted); font-size: 18px; margin-bottom: 14px; letter-spacing: 1px; }
+  .big-number-card .num { color: #fff; font-size: 90px; font-weight: bold; text-shadow: 0 0 40px rgba(56,189,248,0.9); line-height: 1; }
+  .viewer-note { color: var(--muted); font-size: 14px; margin-top: 30px; }
 
   @media (max-width: 768px) {
     header { padding: 13px 15px; }
@@ -365,6 +149,9 @@
     .login-box { padding: 28px 22px; }
     .login-title h1 { font-size: 32px; letter-spacing: 2px; }
     .login-title p { font-size: 13px; }
+    .big-number-card { padding: 35px 45px; min-width: 220px; }
+    .big-number-card .num { font-size: 68px; }
+    .viewer-title { font-size: 24px; }
   }
 </style>
 </head>
@@ -407,7 +194,7 @@
   </div>
 </div>
 
-<!-- ===== سیستەم ===== -->
+<!-- ===== سیستەم (بەڕێوەبەر) ===== -->
 <div id="app">
   <header>
     <div class="logo">🚗 کۆمپانیای نوزاد صلاح قادر</div>
@@ -425,13 +212,12 @@
 
   <div class="content">
 
-    <!-- ===== عقدەکان ===== -->
+    <!-- عقدەکان -->
     <div class="section active" id="contracts">
       <div class="section-header">
         <h2>📋 عقدەکان</h2>
         <span class="count" id="cCount">0</span>
       </div>
-
       <div class="form-box">
         <h3>➕ زیادکردنی عقدی نوێ</h3>
         <div class="form-row">
@@ -443,48 +229,18 @@
         </div>
         <button class="btn" onclick="addContract()">زیادکردن</button>
       </div>
-
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>ژمارەی عقد</th>
-              <th>بڕی پارە</th>
-              <th>ناو</th>
-              <th>ناو</th>
-              <th>پێکهێنان</th>
-              <th>کردارەکان</th>
-            </tr>
-          </thead>
+          <thead><tr><th>ژمارەی عقد</th><th>بڕی پارە</th><th>ناو</th><th>ناو</th><th>پێکهێنان</th><th>کردارەکان</th></tr></thead>
           <tbody id="cBody"></tbody>
         </table>
       </div>
-
       <div class="total-box">کۆی گشتی عقدەکان: <strong id="cTotal">0</strong> $</div>
-
-      <div class="edit-section">
-        <h3>✏️ دەسکاری و سڕینەوەی عقدەکان</h3>
-        <div class="form-row">
-          <input id="editNo" placeholder="ژمارەی عقد بۆ دەسکاری">
-          <input id="editNewNo" placeholder="ژمارەی نوێی عقد">
-          <input id="editPrice" type="number" placeholder="بڕی پارەی نوێ ($)">
-          <input id="editName1" placeholder="ناوی یەکەمی نوێ">
-          <input id="editName2" placeholder="ناوی دووەمی نوێ">
-          <input id="editNote" placeholder="پێکهێنانی نوێ">
-        </div>
-        <button class="btn" onclick="loadForEdit()">گەڕان</button>
-        <button class="btn" onclick="updateContract()">دەسکاری</button>
-        <button class="btn btn-red" onclick="deleteByNo()">سڕینەوە</button>
-        <p id="editMsg" class="msg"></p>
-      </div>
     </div>
 
-    <!-- ===== مصرف ===== -->
+    <!-- مصرف -->
     <div class="section" id="expenses">
-      <div class="section-header">
-        <h2>🛒 مصرف</h2>
-        <span class="count" id="eCount">0</span>
-      </div>
+      <div class="section-header"><h2>🛒 مصرف</h2><span class="count" id="eCount">0</span></div>
       <div class="form-box">
         <h3>➕ زیادکردنی مصرف</h3>
         <div class="form-row">
@@ -494,20 +250,14 @@
         <button class="btn" onclick="addExpense()">زیادکردن</button>
       </div>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>وەسف</th><th>بڕ</th><th>کردارەکان</th></tr></thead>
-          <tbody id="eBody"></tbody>
-        </table>
+        <table><thead><tr><th>وەسف</th><th>بڕ</th><th>کردارەکان</th></tr></thead><tbody id="eBody"></tbody></table>
       </div>
       <div class="total-box">کۆی مصرف: <strong id="eTotal">0</strong> $</div>
     </div>
 
-    <!-- ===== موچە ===== -->
+    <!-- موچە -->
     <div class="section" id="salaries">
-      <div class="section-header">
-        <h2>💵 موچە</h2>
-        <span class="count" id="sCount">0</span>
-      </div>
+      <div class="section-header"><h2>💵 موچە</h2><span class="count" id="sCount">0</span></div>
       <div class="form-box">
         <h3>➕ زیادکردنی موچە</h3>
         <div class="form-row">
@@ -517,20 +267,14 @@
         <button class="btn" onclick="addSalary()">زیادکردن</button>
       </div>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>ناوی کارمەند</th><th>موچە</th><th>کردارەکان</th></tr></thead>
-          <tbody id="sBody"></tbody>
-        </table>
+        <table><thead><tr><th>ناوی کارمەند</th><th>موچە</th><th>کردارەکان</th></tr></thead><tbody id="sBody"></tbody></table>
       </div>
       <div class="total-box">کۆی موچە: <strong id="sTotal">0</strong> $</div>
     </div>
 
-    <!-- ===== پێکهێنان ===== -->
+    <!-- پێکهێنان -->
     <div class="section" id="payments">
-      <div class="section-header">
-        <h2>🧮 پێکهێنان</h2>
-        <span class="count" id="pCount">0</span>
-      </div>
+      <div class="section-header"><h2>🧮 پێکهێنان</h2><span class="count" id="pCount">0</span></div>
       <div class="form-box">
         <h3>➕ زیادکردنی پێکهێنان</h3>
         <div class="form-row">
@@ -540,15 +284,12 @@
         <button class="btn" onclick="addPayment()">زیادکردن</button>
       </div>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>وەسف</th><th>بڕ</th><th>کردارەکان</th></tr></thead>
-          <tbody id="pBody"></tbody>
-        </table>
+        <table><thead><tr><th>وەسف</th><th>بڕ</th><th>کردارەکان</th></tr></thead><tbody id="pBody"></tbody></table>
       </div>
       <div class="total-box">کۆی پێکهێنان: <strong id="pTotal">0</strong> $</div>
     </div>
 
-    <!-- ===== حسابات ===== -->
+    <!-- حسابات -->
     <div class="section" id="accounts">
       <div class="section-header"><h2>💰 حسابات</h2></div>
       <div class="summary-grid">
@@ -578,12 +319,12 @@
       </div>
     </div>
 
-    <!-- ===== ڕێکخستن ===== -->
+    <!-- ڕێکخستن -->
     <div class="section" id="settings">
       <div class="section-header"><h2>⚙️ ڕێکخستنەکان</h2></div>
       <div class="settings-grid">
         <div class="form-box">
-          <h3>🔐 گۆڕینی ناو و پاسوۆرد</h3>
+          <h3>🔐 گۆڕینی ناو و پاسوۆردی ئەدمین</h3>
           <div class="form-row">
             <input id="newU" placeholder="ناوی بەکارهێنەری نوێ">
             <input id="newP" type="password" placeholder="پاسوۆردی نوێ">
@@ -596,8 +337,45 @@
           <button class="btn btn-red" onclick="clearAll()">سڕینەوەی هەموو داتاکان</button>
         </div>
       </div>
+
+      <!-- بەکارهێنەران -->
+      <div class="form-box" style="margin-top:22px;">
+        <h3>👥 بەکارهێنەران (تەنها بینەر)</h3>
+        <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">ئەم بەکارهێنەرانە تەنها دەتوانن ژمارەی عقدەکان ببینن و هیچ مافی دەستکارییان نییە</p>
+        <div class="form-row">
+          <input id="userName" placeholder="ناوی بەکارهێنەر">
+          <input id="userPass" type="password" placeholder="پاسوۆرد">
+        </div>
+        <button class="btn" onclick="addUser()">زیادکردن</button>
+        <p id="userMsg" class="msg"></p>
+      </div>
+
+      <div class="table-wrap" style="margin-top:20px;">
+        <table>
+          <thead><tr><th>ناوی بەکارهێنەر</th><th>ڕۆڵ</th><th>کردارەکان</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
     </div>
 
+  </div>
+</div>
+
+<!-- ===== لاپەڕەی بینەر (بەکارهێنەری تر) ===== -->
+<div id="viewerApp">
+  <header>
+    <div class="logo">🚗 کۆمپانیای نوزاد صلاح قادر</div>
+    <button class="logout" onclick="logout()">چوونەدەرەوە</button>
+  </header>
+  <div class="viewer-wrap">
+    <div class="viewer-title">📊 ئاماری عقدەکان</div>
+    <div class="big-numbers">
+      <div class="big-number-card">
+        <div class="label">ژمارەی عقدەکان</div>
+        <div class="num" id="viewerCount">0</div>
+      </div>
+    </div>
+    <p class="viewer-note">تەنها ژمارەی عقدەکان پیشان دەدرێت</p>
   </div>
 </div>
 
@@ -606,8 +384,17 @@
   const API_KEY = "$2a$10$89KLax6NfYKe7GnDg8FJwO9dO4tjTKCNRKnTGCcGz5dXT.5H3IkiW";
 
   var contracts = [], expenses = [], salaries = [], payments = [];
-  var USER = localStorage.getItem('sysUser') || 'admin';
-  var PASS = localStorage.getItem('sysPass') || '123456';
+  var currentUser = null;
+
+  // بەکارهێنەران
+  var users = [];
+  try {
+    users = JSON.parse(localStorage.getItem('users')) || [];
+  } catch(e) {}
+  if (!users.length) {
+    users = [{ id: 1, name: 'admin', pass: '123456', role: 'admin' }];
+    localStorage.setItem('users', JSON.stringify(users));
+  }
 
   window.addEventListener('load', function() {
     var saved = localStorage.getItem('rememberUser');
@@ -656,28 +443,43 @@
   function login() {
     var u = document.getElementById('u').value.trim();
     var p = document.getElementById('p').value.trim();
-    if (u === USER && p === PASS) {
-      if (document.getElementById('remember').checked) {
-        localStorage.setItem('rememberUser', u);
-      } else {
-        localStorage.removeItem('rememberUser');
-      }
-      document.getElementById('login').style.display = 'none';
-      document.getElementById('app').style.display = 'block';
-      document.getElementById('loading').classList.add('show');
-      loadData().finally(function() {
-        document.getElementById('loading').classList.remove('show');
-        renderAll();
-      });
-    } else {
+    var user = users.find(x => x.name === u && x.pass === p);
+    if (!user) {
       document.getElementById('err').textContent = '❌ ناو یان پاسوۆرد هەڵەیە!';
+      return;
     }
+
+    currentUser = user;
+
+    if (document.getElementById('remember').checked) {
+      localStorage.setItem('rememberUser', u);
+    } else {
+      localStorage.removeItem('rememberUser');
+    }
+
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('loading').classList.add('show');
+
+    loadData().finally(function() {
+      document.getElementById('loading').classList.remove('show');
+
+      if (user.role === 'admin') {
+        document.getElementById('app').style.display = 'block';
+        renderAll();
+      } else {
+        document.getElementById('viewerApp').style.display = 'block';
+        document.getElementById('viewerCount').textContent = contracts.length;
+      }
+    });
   }
 
   function logout() {
+    currentUser = null;
     document.getElementById('app').style.display = 'none';
+    document.getElementById('viewerApp').style.display = 'none';
     document.getElementById('login').style.display = 'flex';
     document.getElementById('p').value = '';
+    document.getElementById('err').textContent = '';
   }
 
   function tab(id, btn) {
@@ -689,8 +491,9 @@
 
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
 
-  // ===== عقدەکان (ژمارە ئۆتۆماتیک لە 1، و دەسکاری ئازاد) =====
+  // ===== عقدەکان =====
   function addContract() {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var no = document.getElementById('cNo').value.trim();
     var p = parseFloat(document.getElementById('cPrice').value);
     var n1 = document.getElementById('cName1').value.trim();
@@ -713,12 +516,14 @@
   }
 
   function delContract(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
     if (!confirm('دڵنیایت لە سڕینەوە؟')) return;
     contracts = contracts.filter(x => x.id !== id);
     save(); renderContracts(); renderAccounts();
   }
 
   function editContract(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var c = contracts.find(x => x.id === id);
     var no = prompt('ژمارەی عقد:', c.no);
     var p = prompt('بڕی پارە:', c.price);
@@ -754,139 +559,134 @@
     document.getElementById('cCount').textContent = contracts.length;
   }
 
-  function loadForEdit() {
-    var no = document.getElementById('editNo').value.trim();
-    var msg = document.getElementById('editMsg');
-    if (!no) { msg.className = 'msg err'; msg.textContent = '⚠️ ژمارەی عقد بنووسە'; return; }
-    var c = contracts.find(x => x.no === no);
-    if (!c) { msg.className = 'msg err'; msg.textContent = '❌ عقد نەدۆزرایەوە'; return; }
-    document.getElementById('editNewNo').value = c.no;
-    document.getElementById('editPrice').value = c.price;
-    document.getElementById('editName1').value = c.name1;
-    document.getElementById('editName2').value = c.name2;
-    document.getElementById('editNote').value = c.note || '';
-    msg.className = 'msg ok'; msg.textContent = '✅ عقد دۆزرایەوە';
-  }
-
-  function updateContract() {
-    var no = document.getElementById('editNo').value.trim();
-    var newNo = document.getElementById('editNewNo').value.trim();
-    var msg = document.getElementById('editMsg');
-    if (!no) { msg.className = 'msg err'; msg.textContent = '⚠️ ژمارەی عقد بنووسە'; return; }
-    var c = contracts.find(x => x.no === no);
-    if (!c) { msg.className = 'msg err'; msg.textContent = '❌ عقد نەدۆزرایەوە'; return; }
-    var p = parseFloat(document.getElementById('editPrice').value);
-    var n1 = document.getElementById('editName1').value.trim();
-    var n2 = document.getElementById('editName2').value.trim();
-    var note = document.getElementById('editNote').value.trim();
-    if (isNaN(p) || !n1 || !n2) { msg.className = 'msg err'; msg.textContent = '⚠️ خانەکان پڕبکەرەوە'; return; }
-    if (newNo) c.no = newNo;
-    c.price = p; c.name1 = n1; c.name2 = n2; c.note = note;
-    save(); renderContracts(); renderAccounts();
-    msg.className = 'msg ok'; msg.textContent = '✅ عقد دەسکاری کرا';
-  }
-
-  function deleteByNo() {
-    var no = document.getElementById('editNo').value.trim();
-    var msg = document.getElementById('editMsg');
-    if (!no) { msg.className = 'msg err'; msg.textContent = '⚠️ ژمارەی عقد بنووسە'; return; }
-    var c = contracts.find(x => x.no === no);
-    if (!c) { msg.className = 'msg err'; msg.textContent = '❌ عقد نەدۆزرایەوە'; return; }
-    if (!confirm('دڵنیایت لە سڕینەوەی عقد ' + no + '؟')) return;
-    contracts = contracts.filter(x => x.no !== no);
-    save(); renderContracts(); renderAccounts();
-    ['editNo','editNewNo','editPrice','editName1','editName2','editNote'].forEach(id => document.getElementById(id).value = '');
-    msg.className = 'msg ok'; msg.textContent = '✅ عقد سڕایەوە';
-  }
-
   // ===== مصرف =====
   function addExpense() {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var d = document.getElementById('eDesc').value.trim();
     var a = parseFloat(document.getElementById('eAmount').value);
     if (!d || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
     expenses.push({ id: Date.now(), desc: d, amount: a });
     save(); renderExpenses(); renderAccounts();
-    document.getElementById('eDesc').value = ''; document.getElementById('eAmount').value = '';
+    document.getElementById('eDesc').value = '';
+    document.getElementById('eAmount').value = '';
   }
+
   function delExpense(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
     if (!confirm('دڵنیایت؟')) return;
     expenses = expenses.filter(x => x.id !== id);
     save(); renderExpenses(); renderAccounts();
   }
+
   function editExpense(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var e = expenses.find(x => x.id === id);
     var d = prompt('وەسف:', e.desc);
     var am = prompt('بڕ:', e.amount);
     if (d && am) { e.desc = d; e.amount = parseFloat(am); save(); renderExpenses(); renderAccounts(); }
   }
+
   function renderExpenses() {
     var b = document.getElementById('eBody');
-    b.innerHTML = !expenses.length
-      ? '<tr><td colspan="3" class="empty">هیچ مصرفێک نییە</td></tr>'
-      : expenses.map(e => `<tr><td>${e.desc}</td><td>${fmt(e.amount)} $</td>
-          <td><div class="actions">
-            <button class="btn-edit" onclick="editExpense(${e.id})">دەسکاری</button>
-            <button class="btn-del" onclick="delExpense(${e.id})">سڕینەوە</button>
-          </div></td></tr>`).join('');
+    if (!expenses.length) {
+      b.innerHTML = '<tr><td colspan="3" class="empty">هیچ مصرفێک نییە</td></tr>';
+    } else {
+      b.innerHTML = expenses.map(function(e){
+        return '<tr>' +
+          '<td>' + e.desc + '</td>' +
+          '<td>' + fmt(e.amount) + ' $</td>' +
+          '<td><div class="actions">' +
+            '<button class="btn-edit" onclick="editExpense(' + e.id + ')">دەسکاری</button>' +
+            '<button class="btn-del" onclick="delExpense(' + e.id + ')">سڕینەوە</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
     document.getElementById('eTotal').textContent = fmt(expenses.reduce((s,e) => s + e.amount, 0));
     document.getElementById('eCount').textContent = expenses.length;
   }
 
   // ===== موچە =====
   function addSalary() {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var n = document.getElementById('sName').value.trim();
     var a = parseFloat(document.getElementById('sAmount').value);
     if (!n || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
     salaries.push({ id: Date.now(), name: n, amount: a });
     save(); renderSalaries(); renderAccounts();
-    document.getElementById('sName').value = ''; document.getElementById('sAmount').value = '';
+    document.getElementById('sName').value = '';
+    document.getElementById('sAmount').value = '';
   }
+
   function delSalary(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
     if (!confirm('دڵنیایت؟')) return;
     salaries = salaries.filter(x => x.id !== id);
     save(); renderSalaries(); renderAccounts();
   }
+
   function editSalary(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var s = salaries.find(x => x.id === id);
     var n = prompt('ناوی کارمەند:', s.name);
     var am = prompt('موچە:', s.amount);
     if (n && am) { s.name = n; s.amount = parseFloat(am); save(); renderSalaries(); renderAccounts(); }
   }
+
   function renderSalaries() {
     var b = document.getElementById('sBody');
-    b.innerHTML = !salaries.length
-      ? '<tr><td colspan="3" class="empty">هیچ موچەیەک نییە</td></tr>'
-      : salaries.map(s => `<tr><td>${s.name}</td><td>${fmt(s.amount)} $</td>
-          <td><div class="actions">
-            <button class="btn-edit" onclick="editSalary(${s.id})">دەسکاری</button>
-            <button class="btn-del" onclick="delSalary(${s.id})">سڕینەوە</button>
-          </div></td></tr>`).join('');
+    if (!salaries.length) {
+      b.innerHTML = '<tr><td colspan="3" class="empty">هیچ موچەیەک نییە</td></tr>';
+    } else {
+      b.innerHTML = salaries.map(function(s){
+        return '<tr>' +
+          '<td>' + s.name + '</td>' +
+          '<td>' + fmt(s.amount) + ' $</td>' +
+          '<td><div class="actions">' +
+            '<button class="btn-edit" onclick="editSalary(' + s.id + ')">دەسکاری</button>' +
+            '<button class="btn-del" onclick="delSalary(' + s.id + ')">سڕینەوە</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
     document.getElementById('sTotal').textContent = fmt(salaries.reduce((s,x) => s + x.amount, 0));
     document.getElementById('sCount').textContent = salaries.length;
   }
 
   // ===== پێکهێنان =====
   function addPayment() {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var d = document.getElementById('payDesc').value.trim();
     var a = parseFloat(document.getElementById('payAmount').value);
     if (!d || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
     payments.push({ id: Date.now(), desc: d, amount: a });
     save(); renderPayments(); renderAccounts();
-    document.getElementById('payDesc').value = ''; document.getElementById('payAmount').value = '';
+    document.getElementById('payDesc').value = '';
+    document.getElementById('payAmount').value = '';
   }
+
   function delPayment(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
     if (!confirm('دڵنیایت؟')) return;
     payments = payments.filter(x => x.id !== id);
     save(); renderPayments(); renderAccounts();
   }
+
   function renderPayments() {
     var b = document.getElementById('pBody');
-    b.innerHTML = !payments.length
-      ? '<tr><td colspan="3" class="empty">هیچ پێکهێنانێک نییە</td></tr>'
-      : payments.map(p => `<tr><td>${p.desc}</td><td>${fmt(p.amount)} $</td>
-          <td><div class="actions">
-            <button class="btn-del" onclick="delPayment(${p.id})">سڕینەوە</button>
-          </div></td></tr>`).join('');
+    if (!payments.length) {
+      b.innerHTML = '<tr><td colspan="3" class="empty">هیچ پێکهێنانێک نییە</td></tr>';
+    } else {
+      b.innerHTML = payments.map(function(p){
+        return '<tr>' +
+          '<td>' + p.desc + '</td>' +
+          '<td>' + fmt(p.amount) + ' $</td>' +
+          '<td><div class="actions">' +
+            '<button class="btn-del" onclick="delPayment(' + p.id + ')">سڕینەوە</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
     document.getElementById('pTotal').textContent = fmt(payments.reduce((s,p) => s + p.amount, 0));
     document.getElementById('pCount').textContent = payments.length;
   }
@@ -907,26 +707,89 @@
     document.getElementById('sumPayment').textContent = fmt(pay);
   }
 
+  // ===== بەکارهێنەران =====
+  function addUser() {
+    if (!currentUser || currentUser.role !== 'admin') return;
+    var n = document.getElementById('userName').value.trim();
+    var p = document.getElementById('userPass').value.trim();
+    var msg = document.getElementById('userMsg');
+    if (!n || !p) {
+      msg.className = 'msg err';
+      msg.textContent = '⚠️ ناو و پاسوۆرد پڕبکەرەوە';
+      return;
+    }
+    if (users.find(x => x.name === n)) {
+      msg.className = 'msg err';
+      msg.textContent = '❌ ئەم بەکارهێنەرە هەیە';
+      return;
+    }
+    users.push({ id: Date.now(), name: n, pass: p, role: 'viewer' });
+    localStorage.setItem('users', JSON.stringify(users));
+    renderUsers();
+    document.getElementById('userName').value = '';
+    document.getElementById('userPass').value = '';
+    msg.className = 'msg ok';
+    msg.textContent = '✅ بەکارهێنەر زیاد کرا';
+  }
+
+  function delUser(id) {
+    if (!currentUser || currentUser.role !== 'admin') return;
+    var u = users.find(x => x.id === id);
+    if (u && u.role === 'admin') {
+      alert('ناتوانیت بەڕێوەبەر بسڕیتەوە!');
+      return;
+    }
+    if (!confirm('دڵنیایت لە سڕینەوە؟')) return;
+    users = users.filter(x => x.id !== id);
+    localStorage.setItem('users', JSON.stringify(users));
+    renderUsers();
+  }
+
+  function renderUsers() {
+    var b = document.getElementById('usersBody');
+    if (!users.length) {
+      b.innerHTML = '<tr><td colspan="3" class="empty">هیچ بەکارهێنەرێک نییە</td></tr>';
+    } else {
+      b.innerHTML = users.map(function(u){
+        var roleText = u.role === 'admin' ? 'بەڕێوەبەر' : 'بینەر';
+        var delBtn = u.role === 'admin'
+          ? '<span style="color:var(--muted); font-size:12px;">ناسڕێتەوە</span>'
+          : '<button class="btn-del" onclick="delUser(' + u.id + ')">سڕینەوە</button>';
+        return '<tr>' +
+          '<td>' + u.name + '</td>' +
+          '<td>' + roleText + '</td>' +
+          '<td><div class="actions">' + delBtn + '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+  }
+
   // ===== ڕێکخستن =====
   function saveCred() {
+    if (!currentUser || currentUser.role !== 'admin') return;
     var u = document.getElementById('newU').value.trim();
     var p = document.getElementById('newP').value.trim();
     if (!u || !p) return alert('تکایە ناو و پاسوۆرد پڕبکەرەوە');
-    USER = u; PASS = p;
-    localStorage.setItem('sysUser', u);
-    localStorage.setItem('sysPass', p);
-    document.getElementById('msg').textContent = '✅ پاشەکەوت کرا';
-    document.getElementById('newU').value = ''; document.getElementById('newP').value = '';
+    var admin = users.find(x => x.role === 'admin');
+    if (admin) {
+      admin.name = u;
+      admin.pass = p;
+      localStorage.setItem('users', JSON.stringify(users));
+      document.getElementById('msg').textContent = '✅ پاشەکەوت کرا';
+      document.getElementById('newU').value = '';
+      document.getElementById('newP').value = '';
+    }
   }
 
   function clearAll() {
+    if (!currentUser || currentUser.role !== 'admin') return;
     if (!confirm('دڵنیایت هەموو داتاکان بسڕدرێنەوە؟')) return;
     contracts = []; expenses = []; salaries = []; payments = [];
     save(); renderAll();
   }
 
   function renderAll() {
-    renderContracts(); renderExpenses(); renderSalaries(); renderPayments(); renderAccounts();
+    renderContracts(); renderExpenses(); renderSalaries(); renderPayments(); renderAccounts(); renderUsers();
   }
 </script>
 
