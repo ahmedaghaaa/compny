@@ -111,6 +111,17 @@
   .summary-card.expense .value { color: var(--red); }
   .summary-card.balance .value { color: var(--cyan); }
 
+  /* دوگمەی مانگ */
+  .month-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .month-btn {
+    padding: 12px 22px; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); border-radius: 12px;
+    color: #cbd5e1; font-size: 15px; font-weight: bold;
+    cursor: pointer; transition: 0.3s;
+  }
+  .month-btn:hover { border-color: var(--cyan); color: #fff; transform: translateY(-2px); }
+  .month-btn.active { background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; border-color: transparent; box-shadow: 0 6px 20px rgba(0,198,255,0.35); }
+
   #loading { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 9999; font-size: 22px; color: var(--cyan); backdrop-filter: blur(6px); }
   #loading.show { display: flex; }
 
@@ -148,6 +159,7 @@
     .big-number-card { padding: 35px 45px; min-width: 220px; }
     .big-number-card .num { font-size: 68px; }
     .viewer-title { font-size: 24px; }
+    .month-btn { padding: 10px 16px; font-size: 14px; }
   }
 </style>
 </head>
@@ -190,7 +202,7 @@
   </div>
 </div>
 
-<!-- ===== سیستەم (بەڕێوەبەر) ===== -->
+<!-- ===== سیستەم ===== -->
 <div id="app">
   <header>
     <div class="logo">🚗 کۆمپانیای نوزاد صلاح قادر</div>
@@ -366,49 +378,55 @@
     <!-- حسابات -->
     <div class="section" id="accounts">
       <div class="section-header"><h2>💰 حسابات</h2></div>
-      <div class="summary-grid">
-        <div class="summary-card income">
-          <div class="icon">📋</div>
-          <div class="label">کۆی داهات (عقدەکان)</div>
-          <div class="value"><span id="totalIncome">0</span> $</div>
-        </div>
-        <div class="summary-card expense">
-          <div class="icon">🛒</div>
-          <div class="label">کۆی خەرجی</div>
-          <div class="value"><span id="totalExpense">0</span> $</div>
-        </div>
-        <div class="summary-card balance">
-          <div class="icon">💰</div>
-          <div class="label">باڵانسی گشتی</div>
-          <div class="value"><span id="aTotal">0</span> $</div>
-        </div>
-      </div>
-      <div class="form-box" style="margin-top:22px;">
-        <h3>📊 کورتەی خەرجییەکان</h3>
-        <div class="summary-grid">
-          <div class="summary-card expense"><div class="label">🛒 مصرف</div><div class="value" style="font-size:20px;"><span id="sumExpense">0</span> $</div></div>
-          <div class="summary-card expense"><div class="label">💵 موچە</div><div class="value" style="font-size:20px;"><span id="sumSalary">0</span> $</div></div>
-          <div class="summary-card expense"><div class="label">🧮 پێکهێنان</div><div class="value" style="font-size:20px;"><span id="sumPayment">0</span> $</div></div>
+
+      <!-- دوگمەی مانگەکان -->
+      <div class="form-box">
+        <h3>📅 مانگ هەڵبژێرە</h3>
+        <div class="month-btns">
+          <button class="month-btn" onclick="showMonth(1, this)">1</button>
+          <button class="month-btn" onclick="showMonth(2, this)">2</button>
+          <button class="month-btn" onclick="showMonth(3, this)">3</button>
+          <button class="month-btn" onclick="showMonth(4, this)">4</button>
+          <button class="month-btn" onclick="showMonth(5, this)">5</button>
+          <button class="month-btn" onclick="showMonth(6, this)">6</button>
+          <button class="month-btn" onclick="showMonth(7, this)">7</button>
+          <button class="month-btn" onclick="showMonth(8, this)">8</button>
+          <button class="month-btn" onclick="showMonth(9, this)">9</button>
+          <button class="month-btn" onclick="showMonth(10, this)">10</button>
+          <button class="month-btn" onclick="showMonth(11, this)">11</button>
+          <button class="month-btn" onclick="showMonth(12, this)">12</button>
         </div>
       </div>
 
-      <!-- حسابات مانگانە -->
-      <div class="form-box" style="margin-top:25px;">
-        <h3>📅 حسابات مانگانە</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>مانگ</th>
-                <th>داهات</th>
-                <th>خەرجی</th>
-                <th>باڵانس</th>
-              </tr>
-            </thead>
-            <tbody id="monthsBody"></tbody>
-          </table>
+      <!-- کارتی مانگی هەڵبژێردراو -->
+      <div class="summary-grid" id="monthAccounts">
+        <div class="summary-card income">
+          <div class="icon">📋</div>
+          <div class="label">داهات (عقدەکان)</div>
+          <div class="value"><span id="monthIncome">0</span> $</div>
+        </div>
+        <div class="summary-card expense">
+          <div class="icon">🛒</div>
+          <div class="label">خەرجی</div>
+          <div class="value"><span id="monthExpense">0</span> $</div>
+        </div>
+        <div class="summary-card balance">
+          <div class="icon">💰</div>
+          <div class="label">باڵانسی مانگ</div>
+          <div class="value"><span id="monthBalance">0</span> $</div>
         </div>
       </div>
+
+      <!-- کورتەی خەرجییەکانی مانگ -->
+      <div class="form-box" id="monthBreakdown" style="margin-top:22px;">
+        <h3>📊 کورتەی خەرجییەکانی مانگ</h3>
+        <div class="summary-grid">
+          <div class="summary-card expense"><div class="label">🛒 مصرف</div><div class="value" style="font-size:20px;"><span id="monthExpenseSum">0</span> $</div></div>
+          <div class="summary-card expense"><div class="label">💵 موچە</div><div class="value" style="font-size:20px;"><span id="monthSalarySum">0</span> $</div></div>
+          <div class="summary-card expense"><div class="label">🧮 پێکهێنان</div><div class="value" style="font-size:20px;"><span id="monthPaymentSum">0</span> $</div></div>
+        </div>
+      </div>
+
     </div>
 
     <!-- ڕێکخستن -->
@@ -877,34 +895,38 @@
     var pay = payments.reduce((s,p) => s + p.amount, 0);
     var expense = exp + sal + pay;
     var balance = income - expense;
-    document.getElementById('totalIncome').textContent = fmt(income);
-    document.getElementById('totalExpense').textContent = fmt(expense);
-    document.getElementById('aTotal').textContent = fmt(balance);
-    document.getElementById('sumExpense').textContent = fmt(exp);
-    document.getElementById('sumSalary').textContent = fmt(sal);
-    document.getElementById('sumPayment').textContent = fmt(pay);
 
-    // مانگانە
-    var b = document.getElementById('monthsBody');
-    var rows = '';
-    for (var m = 1; m <= 12; m++) {
-      var mIncome = contracts.filter(c => c.month == m).reduce((s,c) => s + c.price, 0);
-      var mExp = expenses.filter(e => e.month == m).reduce((s,e) => s + e.amount, 0);
-      var mSal = salaries.filter(s => s.month == m).reduce((s,x) => s + x.amount, 0);
-      var mPay = payments.filter(p => p.month == m).reduce((s,p) => s + p.amount, 0);
-      var mExpense = mExp + mSal + mPay;
-      var mBalance = mIncome - mExpense;
-      if (mIncome || mExpense) {
-        rows += '<tr>' +
-          '<td>مانگی ' + m + '</td>' +
-          '<td style="color:var(--green);">' + fmt(mIncome) + ' $</td>' +
-          '<td style="color:var(--red);">' + fmt(mExpense) + ' $</td>' +
-          '<td style="color:' + (mBalance >= 0 ? 'var(--green)' : 'var(--red)') + ';">' + fmt(mBalance) + ' $</td>' +
-        '</tr>';
-      }
-    }
-    if (!rows) rows = '<tr><td colspan="4" class="empty">هیچ حساباتی مانگانە نییە</td></tr>';
-    b.innerHTML = rows;
+    // پیشاندانی مانگی 1 بە شێوەی خۆکار
+    showMonth(1, document.querySelector('.month-btn'));
+  }
+
+  // ===== پیشاندانی مانگ =====
+  function showMonth(m, btn) {
+    // داهات
+    var income = contracts.filter(c => c.month == m).reduce((s,c) => s + c.price, 0);
+
+    // خەرجی
+    var exp = expenses.filter(e => e.month == m).reduce((s,e) => s + e.amount, 0);
+    var sal = salaries.filter(s => s.month == m).reduce((s,x) => s + x.amount, 0);
+    var pay = payments.filter(p => p.month == m).reduce((s,p) => s + p.amount, 0);
+    var expense = exp + sal + pay;
+    var balance = income - expense;
+
+    // پیشاندان
+    document.getElementById('monthIncome').textContent = fmt(income);
+    document.getElementById('monthExpense').textContent = fmt(expense);
+    document.getElementById('monthBalance').textContent = fmt(balance);
+    document.getElementById('monthExpenseSum').textContent = fmt(exp);
+    document.getElementById('monthSalarySum').textContent = fmt(sal);
+    document.getElementById('monthPaymentSum').textContent = fmt(pay);
+
+    // ڕەنگی باڵانس
+    var balEl = document.getElementById('monthBalance');
+    balEl.style.color = balance >= 0 ? 'var(--green)' : 'var(--red)';
+
+    // چالاککردنی دوگمە
+    document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
   }
 
   // ===== بەکارهێنەران =====
