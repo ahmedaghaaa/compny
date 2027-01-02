@@ -109,7 +109,7 @@
   .summary-card.expense .value { color: var(--red); }
   .summary-card.balance .value { color: var(--cyan); }
 
-  .month-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .month-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
   .month-btn {
     padding: 10px 18px; background: rgba(255,255,255,0.05);
     border: 1px solid var(--border); border-radius: 10px;
@@ -118,6 +118,13 @@
   }
   .month-btn:hover { border-color: var(--cyan); color: #fff; transform: translateY(-2px); }
   .month-btn.active { background: linear-gradient(90deg, #00c6ff, #4f46e5); color: #fff; border-color: transparent; box-shadow: 0 6px 20px rgba(0,198,255,0.35); }
+  .year-input {
+    padding: 10px 16px; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; background: rgba(255,255,255,0.05);
+    color: #fff; font-size: 14px; width: 90px; text-align: center;
+    font-weight: bold;
+  }
+  .year-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(56,189,248,0.15); }
 
   #loading { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 9999; font-size: 22px; color: var(--cyan); backdrop-filter: blur(6px); }
   #loading.show { display: flex; }
@@ -163,6 +170,7 @@
     .big-number-card .num { font-size: 68px; }
     .viewer-title { font-size: 24px; }
     .month-btn { padding: 9px 14px; font-size: 13px; }
+    .year-input { width: 80px; font-size: 13px; }
   }
 </style>
 </head>
@@ -231,9 +239,8 @@
         <span class="count" id="cCount">0</span>
       </div>
 
-      <!-- مانگ فلتر (بێ هەموو) -->
       <div class="form-box">
-        <h3>📅 مانگ هەڵبژێرە</h3>
+        <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
           <button class="month-btn active" onclick="filterContracts(1, this)">1</button>
           <button class="month-btn" onclick="filterContracts(2, this)">2</button>
@@ -247,6 +254,7 @@
           <button class="month-btn" onclick="filterContracts(10, this)">10</button>
           <button class="month-btn" onclick="filterContracts(11, this)">11</button>
           <button class="month-btn" onclick="filterContracts(12, this)">12</button>
+          <input type="number" class="year-input" id="cYear" value="2027" onchange="filterContractsYear()">
         </div>
       </div>
 
@@ -277,7 +285,7 @@
       <div class="section-header"><h2>🛒 مصرف</h2><span class="count" id="eCount">0</span></div>
 
       <div class="form-box">
-        <h3>📅 مانگ هەڵبژێرە</h3>
+        <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
           <button class="month-btn active" onclick="filterExpenses(1, this)">1</button>
           <button class="month-btn" onclick="filterExpenses(2, this)">2</button>
@@ -291,6 +299,7 @@
           <button class="month-btn" onclick="filterExpenses(10, this)">10</button>
           <button class="month-btn" onclick="filterExpenses(11, this)">11</button>
           <button class="month-btn" onclick="filterExpenses(12, this)">12</button>
+          <input type="number" class="year-input" id="eYear" value="2027" onchange="filterExpensesYear()">
         </div>
       </div>
 
@@ -314,7 +323,7 @@
       <div class="section-header"><h2>💵 موچە</h2><span class="count" id="sCount">0</span></div>
 
       <div class="form-box">
-        <h3>📅 مانگ هەڵبژێرە</h3>
+        <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
           <button class="month-btn active" onclick="filterSalaries(1, this)">1</button>
           <button class="month-btn" onclick="filterSalaries(2, this)">2</button>
@@ -328,6 +337,7 @@
           <button class="month-btn" onclick="filterSalaries(10, this)">10</button>
           <button class="month-btn" onclick="filterSalaries(11, this)">11</button>
           <button class="month-btn" onclick="filterSalaries(12, this)">12</button>
+          <input type="number" class="year-input" id="sYear" value="2027" onchange="filterSalariesYear()">
         </div>
       </div>
 
@@ -351,7 +361,7 @@
       <div class="section-header"><h2>🧮 پێکهێنان</h2><span class="count" id="pCount">0</span></div>
 
       <div class="form-box">
-        <h3>📅 مانگ هەڵبژێرە</h3>
+        <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
           <button class="month-btn active" onclick="filterPayments(1, this)">1</button>
           <button class="month-btn" onclick="filterPayments(2, this)">2</button>
@@ -365,6 +375,7 @@
           <button class="month-btn" onclick="filterPayments(10, this)">10</button>
           <button class="month-btn" onclick="filterPayments(11, this)">11</button>
           <button class="month-btn" onclick="filterPayments(12, this)">12</button>
+          <input type="number" class="year-input" id="pYear" value="2027" onchange="filterPaymentsYear()">
         </div>
       </div>
 
@@ -409,7 +420,7 @@
       <div class="section-header"><h2>💰 حسابات</h2></div>
 
       <div class="form-box">
-        <h3>📅 مانگ هەڵبژێرە</h3>
+        <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
         <div class="month-btns">
           <button class="month-btn" onclick="showMonth(1, this)">1</button>
           <button class="month-btn" onclick="showMonth(2, this)">2</button>
@@ -423,6 +434,7 @@
           <button class="month-btn" onclick="showMonth(10, this)">10</button>
           <button class="month-btn" onclick="showMonth(11, this)">11</button>
           <button class="month-btn" onclick="showMonth(12, this)">12</button>
+          <input type="number" class="year-input" id="aYear" value="2027" onchange="showMonth(currentAccountMonth, null)">
         </div>
       </div>
 
@@ -505,7 +517,7 @@
     <div class="viewer-title">📊 ئاماری عقدەکان</div>
 
     <div class="viewer-month-box">
-      <h3>📅 مانگ هەڵبژێرە</h3>
+      <h3>📅 ساڵ و مانگ هەڵبژێرە</h3>
       <div class="month-btns">
         <button class="month-btn" onclick="showViewerMonth(1, this)">1</button>
         <button class="month-btn" onclick="showViewerMonth(2, this)">2</button>
@@ -519,6 +531,7 @@
         <button class="month-btn" onclick="showViewerMonth(10, this)">10</button>
         <button class="month-btn" onclick="showViewerMonth(11, this)">11</button>
         <button class="month-btn" onclick="showViewerMonth(12, this)">12</button>
+        <input type="number" class="year-input" id="viewerYear" value="2027" onchange="showViewerMonth(currentViewerMonth, null)">
       </div>
     </div>
 
@@ -528,7 +541,7 @@
         <div class="num" id="viewerCount">0</div>
       </div>
     </div>
-    <p class="viewer-note">مانگ هەڵبژێرە بۆ بینینی ژمارەی عقدەکان</p>
+    <p class="viewer-note">ساڵ و مانگ هەڵبژێرە بۆ بینینی ژمارەی عقدەکان</p>
   </div>
 </div>
 
@@ -542,11 +555,12 @@
 
   var defaultAdmin = { id: 1, name: 'admin', pass: '123456', role: 'admin' };
 
-  // فلتەرەکان (هەمیشە مانگێک دیاریکراوە)
-  var filterContractMonth = 1;
-  var filterExpenseMonth = 1;
-  var filterSalaryMonth = 1;
-  var filterPaymentMonth = 1;
+  var filterContractMonth = 1, filterContractYear = 2027;
+  var filterExpenseMonth = 1, filterExpenseYear = 2027;
+  var filterSalaryMonth = 1, filterSalaryYear = 2027;
+  var filterPaymentMonth = 1, filterPaymentYear = 2027;
+  var currentAccountMonth = 1;
+  var currentViewerMonth = 1;
 
   try {
     users = JSON.parse(localStorage.getItem('users')) || [];
@@ -582,9 +596,7 @@
         users = record.users;
         localStorage.setItem('users', JSON.stringify(users));
       } else {
-        if (!users.find(x => x.role === 'admin')) {
-          users.push(defaultAdmin);
-        }
+        if (!users.find(x => x.role === 'admin')) users.push(defaultAdmin);
         await save();
       }
     } catch (e) {
@@ -618,32 +630,19 @@
   function login() {
     var u = document.getElementById('u').value.trim();
     var p = document.getElementById('p').value.trim();
-
-    if (!u || !p) {
-      document.getElementById('err').textContent = '⚠️ ناو و پاسوۆرد پڕبکەرەوە';
-      return;
-    }
+    if (!u || !p) { document.getElementById('err').textContent = '⚠️ ناو و پاسوۆرد پڕبکەرەوە'; return; }
 
     document.getElementById('err').textContent = '';
     document.getElementById('loading').classList.add('show');
 
     loadData().finally(function() {
       document.getElementById('loading').classList.remove('show');
-
       var user = users.find(x => x.name === u && x.pass === p);
-
-      if (!user) {
-        document.getElementById('err').textContent = '❌ ناو یان پاسوۆرد هەڵەیە!';
-        return;
-      }
+      if (!user) { document.getElementById('err').textContent = '❌ ناو یان پاسوۆرد هەڵەیە!'; return; }
 
       currentUser = user;
-
-      if (document.getElementById('remember').checked) {
-        localStorage.setItem('rememberUser', u);
-      } else {
-        localStorage.removeItem('rememberUser');
-      }
+      if (document.getElementById('remember').checked) localStorage.setItem('rememberUser', u);
+      else localStorage.removeItem('rememberUser');
 
       document.getElementById('login').style.display = 'none';
 
@@ -652,7 +651,6 @@
         renderAll();
       } else {
         document.getElementById('viewerApp').style.display = 'block';
-        // پیشاندانی مانگی 1 بە شێوەی خۆکار
         var firstBtn = document.querySelector('#viewerApp .month-btn');
         if (firstBtn) showViewerMonth(1, firstBtn);
       }
@@ -677,32 +675,45 @@
 
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
 
-  // ===== فلتەری مانگ =====
+  // ===== فلتەرەکان =====
   function filterContracts(m, btn) {
     filterContractMonth = m;
     document.querySelectorAll('#contracts .month-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderContracts();
   }
-
+  function filterContractsYear() {
+    filterContractYear = parseInt(document.getElementById('cYear').value) || 2027;
+    renderContracts();
+  }
   function filterExpenses(m, btn) {
     filterExpenseMonth = m;
     document.querySelectorAll('#expenses .month-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderExpenses();
   }
-
+  function filterExpensesYear() {
+    filterExpenseYear = parseInt(document.getElementById('eYear').value) || 2027;
+    renderExpenses();
+  }
   function filterSalaries(m, btn) {
     filterSalaryMonth = m;
     document.querySelectorAll('#salaries .month-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderSalaries();
   }
-
+  function filterSalariesYear() {
+    filterSalaryYear = parseInt(document.getElementById('sYear').value) || 2027;
+    renderSalaries();
+  }
   function filterPayments(m, btn) {
     filterPaymentMonth = m;
     document.querySelectorAll('#payments .month-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
+    renderPayments();
+  }
+  function filterPaymentsYear() {
+    filterPaymentYear = parseInt(document.getElementById('pYear').value) || 2027;
     renderPayments();
   }
 
@@ -714,7 +725,8 @@
     var n1 = document.getElementById('cName1').value.trim();
     var n2 = document.getElementById('cName2').value.trim();
     var note = document.getElementById('cNote').value.trim();
-    var month = filterContractMonth; // مانگی هەڵبژێردراو
+    var month = filterContractMonth;
+    var year = filterContractYear;
 
     if (!no) {
       var maxNo = 0;
@@ -726,7 +738,7 @@
     }
 
     if (isNaN(p) || !n1 || !n2) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    contracts.push({ id: Date.now(), no: no, price: p, name1: n1, name2: n2, note: note, month: month });
+    contracts.push({ id: Date.now(), no: no, price: p, name1: n1, name2: n2, note: note, month: month, year: year });
     save(); renderContracts(); renderAccounts();
     ['cNo','cPrice','cName1','cName2','cNote'].forEach(id => document.getElementById(id).value = '');
   }
@@ -754,8 +766,7 @@
 
   function renderContracts() {
     var b = document.getElementById('cBody');
-    var filtered = contracts.filter(c => c.month == filterContractMonth);
-
+    var filtered = contracts.filter(c => c.month == filterContractMonth && c.year == filterContractYear);
     if (!filtered.length) {
       b.innerHTML = '<tr><td colspan="6" class="empty">هیچ عقدێک نییە لەم مانگە</td></tr>';
     } else {
@@ -782,12 +793,10 @@
     if (!currentUser || currentUser.role !== 'admin') return;
     var d = document.getElementById('eDesc').value.trim();
     var a = parseFloat(document.getElementById('eAmount').value);
-    var month = filterExpenseMonth;
     if (!d || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    expenses.push({ id: Date.now(), desc: d, amount: a, month: month });
+    expenses.push({ id: Date.now(), desc: d, amount: a, month: filterExpenseMonth, year: filterExpenseYear });
     save(); renderExpenses(); renderAccounts();
-    document.getElementById('eDesc').value = '';
-    document.getElementById('eAmount').value = '';
+    document.getElementById('eDesc').value = ''; document.getElementById('eAmount').value = '';
   }
 
   function delExpense(id) {
@@ -807,8 +816,7 @@
 
   function renderExpenses() {
     var b = document.getElementById('eBody');
-    var filtered = expenses.filter(e => e.month == filterExpenseMonth);
-
+    var filtered = expenses.filter(e => e.month == filterExpenseMonth && e.year == filterExpenseYear);
     if (!filtered.length) {
       b.innerHTML = '<tr><td colspan="3" class="empty">هیچ مصرفێک نییە لەم مانگە</td></tr>';
     } else {
@@ -832,12 +840,10 @@
     if (!currentUser || currentUser.role !== 'admin') return;
     var n = document.getElementById('sName').value.trim();
     var a = parseFloat(document.getElementById('sAmount').value);
-    var month = filterSalaryMonth;
     if (!n || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    salaries.push({ id: Date.now(), name: n, amount: a, month: month });
+    salaries.push({ id: Date.now(), name: n, amount: a, month: filterSalaryMonth, year: filterSalaryYear });
     save(); renderSalaries(); renderAccounts();
-    document.getElementById('sName').value = '';
-    document.getElementById('sAmount').value = '';
+    document.getElementById('sName').value = ''; document.getElementById('sAmount').value = '';
   }
 
   function delSalary(id) {
@@ -857,8 +863,7 @@
 
   function renderSalaries() {
     var b = document.getElementById('sBody');
-    var filtered = salaries.filter(s => s.month == filterSalaryMonth);
-
+    var filtered = salaries.filter(s => s.month == filterSalaryMonth && s.year == filterSalaryYear);
     if (!filtered.length) {
       b.innerHTML = '<tr><td colspan="3" class="empty">هیچ موچەیەک نییە لەم مانگە</td></tr>';
     } else {
@@ -882,12 +887,10 @@
     if (!currentUser || currentUser.role !== 'admin') return;
     var d = document.getElementById('payDesc').value.trim();
     var a = parseFloat(document.getElementById('payAmount').value);
-    var month = filterPaymentMonth;
     if (!d || isNaN(a)) return alert('تکایە هەموو خانەکان پڕبکەرەوە');
-    payments.push({ id: Date.now(), desc: d, amount: a, month: month });
+    payments.push({ id: Date.now(), desc: d, amount: a, month: filterPaymentMonth, year: filterPaymentYear });
     save(); renderPayments(); renderAccounts();
-    document.getElementById('payDesc').value = '';
-    document.getElementById('payAmount').value = '';
+    document.getElementById('payDesc').value = ''; document.getElementById('payAmount').value = '';
   }
 
   function delPayment(id) {
@@ -899,8 +902,7 @@
 
   function renderPayments() {
     var b = document.getElementById('pBody');
-    var filtered = payments.filter(p => p.month == filterPaymentMonth);
-
+    var filtered = payments.filter(p => p.month == filterPaymentMonth && p.year == filterPaymentYear);
     if (!filtered.length) {
       b.innerHTML = '<tr><td colspan="3" class="empty">هیچ پێکهێنانێک نییە لەم مانگە</td></tr>';
     } else {
@@ -927,30 +929,22 @@
     if (!n || !a) return alert('تکایە ناو و بڕی پارە پڕبکەرەوە');
     debts.push({ id: Date.now(), name: n, amount: a, note: note });
     save(); renderDebts();
-    document.getElementById('dName').value = '';
-    document.getElementById('dAmount').value = '';
-    document.getElementById('dNote').value = '';
+    document.getElementById('dName').value = ''; document.getElementById('dAmount').value = ''; document.getElementById('dNote').value = '';
   }
-
   function delDebt(id) {
     if (!currentUser || currentUser.role !== 'admin') return;
     if (!confirm('دڵنیایت لە سڕینەوە؟')) return;
     debts = debts.filter(x => x.id !== id);
     save(); renderDebts();
   }
-
   function editDebt(id) {
     if (!currentUser || currentUser.role !== 'admin') return;
     var d = debts.find(x => x.id === id);
     var n = prompt('ناوی کەس:', d.name);
     var a = prompt('بڕی پارە:', d.amount);
     var note = prompt('تێبینی:', d.note);
-    if (n && a) {
-      d.name = n; d.amount = a; d.note = note || '';
-      save(); renderDebts();
-    }
+    if (n && a) { d.name = n; d.amount = a; d.note = note || ''; save(); renderDebts(); }
   }
-
   function renderDebts() {
     var b = document.getElementById('dBody');
     if (!debts.length) {
@@ -979,10 +973,13 @@
   }
 
   function showMonth(m, btn) {
-    var income = contracts.filter(c => c.month == m).reduce((s,c) => s + c.price, 0);
-    var exp = expenses.filter(e => e.month == m).reduce((s,e) => s + e.amount, 0);
-    var sal = salaries.filter(s => s.month == m).reduce((s,x) => s + x.amount, 0);
-    var pay = payments.filter(p => p.month == m).reduce((s,p) => s + p.amount, 0);
+    currentAccountMonth = m;
+    var year = parseInt(document.getElementById('aYear').value) || 2027;
+
+    var income = contracts.filter(c => c.month == m && c.year == year).reduce((s,c) => s + c.price, 0);
+    var exp = expenses.filter(e => e.month == m && e.year == year).reduce((s,e) => s + e.amount, 0);
+    var sal = salaries.filter(s => s.month == m && s.year == year).reduce((s,x) => s + x.amount, 0);
+    var pay = payments.filter(p => p.month == m && p.year == year).reduce((s,p) => s + p.amount, 0);
     var expense = exp + sal + pay;
     var balance = income - expense;
 
@@ -1000,11 +997,12 @@
     if (btn) btn.classList.add('active');
   }
 
-  // ===== بینەر — مانگ هەڵبژێرە =====
   function showViewerMonth(m, btn) {
+    currentViewerMonth = m;
+    var year = parseInt(document.getElementById('viewerYear').value) || 2027;
     document.querySelectorAll('#viewerApp .month-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    var count = contracts.filter(c => c.month == m).length;
+    var count = contracts.filter(c => c.month == m && c.year == year).length;
     document.getElementById('viewerCount').textContent = count;
   }
 
@@ -1014,36 +1012,21 @@
     var n = document.getElementById('userName').value.trim();
     var p = document.getElementById('userPass').value.trim();
     var msg = document.getElementById('userMsg');
-    if (!n || !p) {
-      msg.className = 'msg err';
-      msg.textContent = '⚠️ ناو و پاسوۆرد پڕبکەرەوە';
-      return;
-    }
-    if (users.find(x => x.name === n)) {
-      msg.className = 'msg err';
-      msg.textContent = '❌ ئەم بەکارهێنەرە هەیە';
-      return;
-    }
+    if (!n || !p) { msg.className = 'msg err'; msg.textContent = '⚠️ ناو و پاسوۆرد پڕبکەرەوە'; return; }
+    if (users.find(x => x.name === n)) { msg.className = 'msg err'; msg.textContent = '❌ ئەم بەکارهێنەرە هەیە'; return; }
     users.push({ id: Date.now(), name: n, pass: p, role: 'viewer' });
-    save();
-    renderUsers();
-    document.getElementById('userName').value = '';
-    document.getElementById('userPass').value = '';
-    msg.className = 'msg ok';
-    msg.textContent = '✅ بەکارهێنەر زیاد کرا';
+    save(); renderUsers();
+    document.getElementById('userName').value = ''; document.getElementById('userPass').value = '';
+    msg.className = 'msg ok'; msg.textContent = '✅ بەکارهێنەر زیاد کرا';
   }
 
   function delUser(id) {
     if (!currentUser || currentUser.role !== 'admin') return;
     var u = users.find(x => x.id === id);
-    if (u && u.role === 'admin') {
-      alert('ناتوانیت بەڕێوەبەر بسڕیتەوە!');
-      return;
-    }
+    if (u && u.role === 'admin') { alert('ناتوانیت بەڕێوەبەر بسڕیتەوە!'); return; }
     if (!confirm('دڵنیایت لە سڕینەوە؟')) return;
     users = users.filter(x => x.id !== id);
-    save();
-    renderUsers();
+    save(); renderUsers();
   }
 
   function renderUsers() {
@@ -1056,11 +1039,7 @@
         var delBtn = u.role === 'admin'
           ? '<span style="color:var(--muted); font-size:12px;">ناسڕێتەوە</span>'
           : '<button class="btn-del" onclick="delUser(' + u.id + ')">سڕینەوە</button>';
-        return '<tr>' +
-          '<td>' + u.name + '</td>' +
-          '<td>' + roleText + '</td>' +
-          '<td><div class="actions">' + delBtn + '</div></td>' +
-        '</tr>';
+        return '<tr><td>' + u.name + '</td><td>' + roleText + '</td><td><div class="actions">' + delBtn + '</div></td></tr>';
       }).join('');
     }
   }
@@ -1072,14 +1051,7 @@
     var p = document.getElementById('newP').value.trim();
     if (!u || !p) return alert('تکایە ناو و پاسوۆرد پڕبکەرەوە');
     var admin = users.find(x => x.role === 'admin');
-    if (admin) {
-      admin.name = u;
-      admin.pass = p;
-      save();
-      document.getElementById('msg').textContent = '✅ پاشەکەوت کرا';
-      document.getElementById('newU').value = '';
-      document.getElementById('newP').value = '';
-    }
+    if (admin) { admin.name = u; admin.pass = p; save(); document.getElementById('msg').textContent = '✅ پاشەکەوت کرا'; document.getElementById('newU').value = ''; document.getElementById('newP').value = ''; }
   }
 
   function clearAll() {
